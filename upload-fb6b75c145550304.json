@@ -1,0 +1,29 @@
+{
+ "name": "May the Core Be With You",
+ "short_name": "Core",
+ "description": "Daily workout with timer and weigh-in log.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#14333d",
+ "theme_color": "#14333d",
+ "icons": [
+  {
+   "src": "upload-f2bd1ec6b0ef823d.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "upload-fe21efd195c6ffd6.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "upload-9f5408c06a41e40e.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
