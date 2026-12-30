@@ -36,9 +36,23 @@ It is built to work offline after the first visit.
 
 ## Your data
 
-What you enter stays in the browser on your own device. There is no account and no database. Each person who uses the same device has separate records.
+What you enter stays in the browser on your own device, unless you turn on syncing. This app has no server and no database. Each person who uses the same device has separate records.
 
 A PIN keeps out a casual look; it does not encrypt anything. Use Settings, then Backup, to save or move your records. Clearing the browser's data erases them. The page loads its fonts from Google Fonts.
+
+## Syncing between your devices (optional)
+
+The app can keep your settings, ticked sets, ratings and weigh-ins the same on your phone and laptop. The copy goes to a hidden app folder in your own Google Drive, and each person signs in with their own Google account. The app asks Google only for that folder, and reads the account's email address to show which one is linked. See the [privacy policy](https://ceiba-fit.github.io/may-the-core/privacy.html).
+
+You need a free Google sign-in ID, made once in the Google Cloud console:
+
+1. Create a project and enable the Google Drive API.
+2. Set up the Google Auth Platform with the audience **External**.
+3. Create an OAuth client of type **Web application**, with `https://ceiba-fit.github.io` as an authorised JavaScript origin.
+4. Under **Audience**, add each person as a test user. Google then asks them to allow access again about once a week.
+5. In this app, open **Settings**, paste the client ID, and tap **Connect Google Drive**.
+
+Sign-in lasts about an hour. After that, tap **Sync now** to sign in again.
 
 ## Safety
 
@@ -49,6 +63,7 @@ This is general exercise information, not medical advice. Check with a doctor be
 | File | What it is |
 | --- | --- |
 | `index.html` | The app |
+| `privacy.html` | Privacy policy |
 | `upload-89a009260fdf9b28.js` | The 2027 plan |
 | `upload-c0efc68d39e9b47b.js` | Drawings and exercise details |
 | `upload-54815dad6cc4573e.js` | Offline support |
