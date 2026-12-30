@@ -7,12 +7,15 @@ A daily bodyweight workout for 2027, 10 to 60 minutes a day, as a web app you ca
 ## What it does
 
 - A planned workout for every day of 2027
+- A short setup walkthrough the first time you open it, or when you add a person
 - A personal plan for each person: start date, level (beginner, intermediate or advanced) and sore joints
 - No equipment and no jumping, so it fits in a small space
 - Warm-up, circuit and cool-down, with pictures and short instructions for 66 moves, each with an easier and a harder version
 - A follow-along timer with beeps and spoken names, and a box to tick for each set
 - Swap out a move that hurts, and rate a session to adjust the pace
-- A weekly weigh-in log with a trend line
+- A weigh-in log (daily or weekly) with a 7-day moving average ("true weight"), a trend line and BMI (you enter your height once)
+- English and Spanish, spoken names included
+- Step-by-step instructions for setting up syncing, inside the app under Settings
 - Settings for each person: 10, 15, 20, 30, 45 or 60 minutes (the two longest are for advanced users), training days, goals, focus areas and an optional PIN
 
 ## The year
@@ -42,7 +45,7 @@ A PIN keeps out a casual look; it does not encrypt anything. Use Settings, then 
 
 ## Syncing between your devices (optional)
 
-The app can keep your settings, ticked sets, ratings and weigh-ins the same on your phone and laptop. The copy goes to a hidden app folder in your own Google Drive, and each person signs in with their own Google account. The app asks Google only for that folder, and reads the account's email address to show which one is linked. See the [privacy policy](https://ceiba-fit.github.io/may-the-core/privacy.html).
+The app can keep your settings (height included), ticked sets, ratings and weigh-ins the same on your phone and laptop. The copy goes to a hidden app folder in your own Google Drive, and each person signs in with their own Google account. The app asks Google only for that folder, and reads the account's email address to show which one is linked. See the [privacy policy](https://ceiba-fit.github.io/may-the-core/privacy.html).
 
 You need a free Google sign-in ID, made once in the Google Cloud console:
 
