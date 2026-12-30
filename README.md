@@ -1,0 +1,58 @@
+# May the Core Be With You
+
+A daily bodyweight workout for 2027, 10 to 60 minutes a day, as a web app you can install on a phone or laptop.
+
+**Open it:** https://ceiba-fit.github.io/may-the-core/
+
+## What it does
+
+- A planned workout for every day of 2027
+- A personal plan for each person: start date, level (beginner, intermediate or advanced) and sore joints
+- No equipment and no jumping, so it fits in a small space
+- Warm-up, circuit and cool-down, with pictures and short instructions for 66 moves, each with an easier and a harder version
+- A follow-along timer with beeps and spoken names, and a box to tick for each set
+- Swap out a move that hurts, and rate a session to adjust the pace
+- A weekly weigh-in log with a trend line
+- Settings for each person: 10, 15, 20, 30, 45 or 60 minutes (the two longest are for advanced users), training days, goals, focus areas and an optional PIN
+
+## The year
+
+Each weekday has its own focus, so every area of the body is covered each week. The work time grows in phases, shown here for a beginner. Weeks are counted from your own start date; intermediate starts at week 7 and advanced at week 31:
+
+| Weeks | Phase | Work per move |
+| --- | --- | --- |
+| 1 to 6 | Start | 15 seconds |
+| 7 to 17 | Build | 20 seconds |
+| 18 to 30 | Strengthen | 22 seconds |
+| 31 to 43 | Stronger | 25 seconds |
+| 44 to the end | Keep going | 25 seconds |
+
+## Install
+
+- **Android:** open the address in Chrome, tap the three-dot menu, then Add to Home screen and Install.
+- **Chromebook or computer:** open the address in Chrome, then use the install icon in the address bar.
+
+It is built to work offline after the first visit.
+
+## Your data
+
+What you enter stays in the browser on your own device. There is no account and no database. Each person who uses the same device has separate records.
+
+A PIN keeps out a casual look; it does not encrypt anything. Use Settings, then Backup, to save or move your records. Clearing the browser's data erases them. The page loads its fonts from Google Fonts.
+
+## Safety
+
+This is general exercise information, not medical advice. Check with a doctor before you start. Stop at once for chest pain or pressure, dizziness, unusual breathlessness, or a racing or irregular heartbeat.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The app |
+| `upload-89a009260fdf9b28.js` | The 2027 plan |
+| `upload-c0efc68d39e9b47b.js` | Drawings and exercise details |
+| `upload-54815dad6cc4573e.js` | Offline support |
+| `upload-fb6b75c145550304.json` | Install details (web app manifest) |
+| `upload-*.png` | App icons |
+
+The files refer to each other by name, so renaming one on its own breaks the app.
