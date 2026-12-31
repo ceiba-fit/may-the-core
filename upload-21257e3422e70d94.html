@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>May the Core Be With You</title>
+<meta name="description" content="A daily 10 to 60 minute bodyweight workout page with a follow-along timer and picture guides. Pick a day, see the week, and log a weekly weigh-in with a trend line. Plain, large-type phone layout.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="manifest" href="upload-fb6b75c145550304.json">
+<meta name="theme-color" content="#14333d">
+<link rel="icon" href="upload-f2bd1ec6b0ef823d.png">
+<link rel="apple-touch-icon" href="upload-f2bd1ec6b0ef823d.png">
+<style>
+/* Journey layout; day colors and night colors, switched in the header */
+:root{--bg:#eef3f4;--card:#fff;--soft:#e8eff1;--ink:#14333d;--muted:#4d6770;--accent:#b94606;--on:#fff;--calm:#0f6f7a;--oncalm:#fff;--line:#d3dfe1;--pill:#dcebee;--bar:#fff;--fig:#14333d;--fig-far:#8fa9b0;--prop:#c27c2c;
+--display:'Manrope',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#1a1f27;--soft:#252c37;--ink:#f4f6f8;--muted:#a9b4c2;--accent:#ffb454;--on:#1c1204;--calm:#6fd3c7;--oncalm:#0e1116;--line:#313a47;--pill:#3a2f1d;--bar:#141920;--fig:#f4f6f8;--fig-far:#647184;--prop:#ffb454;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#1a1f27;--soft:#252c37;--ink:#f4f6f8;--muted:#a9b4c2;--accent:#ffb454;--on:#1c1204;--calm:#6fd3c7;--oncalm:#0e1116;--line:#313a47;--pill:#3a2f1d;--bar:#141920;--fig:#f4f6f8;--fig-far:#647184;--prop:#ffb454;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+main{max-width:560px;margin:0 auto;padding:8px 16px 104px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:28px}h2{font-size:24px;margin:16px 0 4px}h3{font-size:18px;margin:14px 0 4px}
+.sub,.small{color:var(--muted);font-size:14px;margin:4px 0}
+button,input,select,summary{font:inherit;color:inherit;min-height:48px}
+button{background:var(--soft);border:0;border-radius:14px;padding:10px 16px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--calm);outline-offset:2px}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.row button,.wnav button,form.row button{background:var(--soft)}
+.primary{background:var(--accent);color:var(--on);font:800 19px var(--display);width:100%;min-height:60px;border-radius:16px}
+.row .primary,.wnav .primary{background:var(--accent)}
+svg{display:block;width:100%;height:auto}
+.ico{width:24px;height:24px;flex:none}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-top:10px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+.chev::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin:0 6px 4px}
+details[open]>summary.chev::after{transform:rotate(225deg);margin:4px 6px 0}
+/* header */
+.top{display:flex;align-items:center;gap:10px;min-height:56px}
+.top h1{font-size:19px;flex:1}
+.tswitch{display:flex;align-items:center;gap:6px;background:none;padding:0 2px}
+.tswitch .ico{width:19px;height:19px;color:var(--muted)}
+.tswitch .track{width:46px;height:28px;border-radius:14px;background:var(--muted);position:relative;display:block}
+.tswitch .track i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:var(--card);transition:left .15s}
+.tswitch[aria-checked="true"] .track{background:var(--calm)}
+.tswitch[aria-checked="true"] .track i{left:21px}
+.avatar{width:48px;border-radius:24px;padding:0;background:var(--pill);font-weight:800;overflow:hidden;white-space:nowrap}
+#gquick{width:100%;background:var(--card)}
+/* navigation: bottom bar on a phone, rail on wide screens */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;background:var(--bar);border-top:1px solid var(--line);padding:4px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:140px;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);padding:4px 2px;min-height:60px}
+nav button .pill{display:flex;align-items:center;justify-content:center;width:60px;height:30px;border-radius:15px}
+nav button[aria-pressed="true"]{color:var(--ink);font-weight:800}
+nav button[aria-pressed="true"] .pill{background:var(--pill)}
+/* week strip */
+.daterow{display:flex;gap:8px;margin:2px 0 8px}
+.daterow input{flex:1;text-align:center;background:var(--card);border:0}
+.daterow button{background:var(--card);min-width:52px;font-size:22px}
+.strip{display:flex;justify-content:space-between;gap:2px}
+.strip button{flex:1;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.strip b{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);font-weight:800;font-size:15px;border:2px solid transparent}
+.strip .done b{background:var(--calm);color:var(--oncalm)}
+.strip [aria-pressed="true"] b{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.strip .done b .ico{width:20px;height:20px}
+/* today */
+.today h2{margin:0 0 10px;font-size:28px}
+.kicker{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 2px}
+#opts>summary{justify-content:center;font-size:14px;color:var(--muted);gap:8px}
+#opts label{font-size:14px}
+.check{display:flex;gap:8px;align-items:center;min-height:48px}.check input{width:22px;height:22px;min-height:0}
+#tally{font-size:14px;color:var(--muted);text-align:center;margin:4px 0 0}
+.safety{margin-top:8px}
+.safety>summary{font-size:13px;color:var(--muted);gap:10px;padding:0 4px}
+.safety>summary .ico{width:18px;height:18px;color:var(--accent)}
+.safety>summary u{color:var(--ink);font-weight:800;margin-left:auto}
+.stop{background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px}
+/* the three steps */
+.step{background:var(--card);border-radius:20px;padding:2px 14px;margin-top:8px}
+.step>summary{min-height:60px}
+.num{width:30px;height:30px;border-radius:15px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.step>summary b{flex:1;font-weight:800}
+.step>summary .st{font-size:13px;color:var(--muted);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:12px}
+.tile{background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;font-size:12px;line-height:1.25;border:2px solid transparent;text-align:center}
+.tile[aria-expanded="true"]{border-color:var(--accent)}
+.tile .thumb{width:100%;height:56px}.tile .thumb svg{height:56px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:auto}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--calm)}
+.movebox{background:var(--bg);border-radius:16px;padding:0 12px;margin-bottom:12px}
+details.move>summary{font:800 17px var(--display);gap:10px}
+details.move summary .thumb{display:none}
+details.move .body{padding-bottom:6px}
+.how{margin:8px 0;padding-left:22px}.how li{margin:0 0 6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.pair figure{margin:0}.pair figcaption{font-size:12px;color:var(--muted)}
+.thumb{display:block;width:56px;height:48px}.thumb svg{height:48px}
+.sets{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 0 12px}
+.sets button{min-width:48px;padding:6px;background:var(--card)}
+.sets button[aria-pressed="true"]{background:var(--calm);color:var(--oncalm)}
+.sets .go{margin-left:auto;padding:6px 14px;color:var(--accent);font-weight:800}
+.hurt{color:var(--accent);font-weight:800}
+.tag{display:inline-flex;font-size:13px;color:var(--calm);border:1px solid var(--calm);border-radius:999px;padding:0 8px;margin-left:6px}
+.rate{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px}
+.rate button[aria-pressed="true"]{background:var(--calm);color:var(--oncalm)}
+#v-day .areas-card{display:none}
+/* week */
+.ring{display:flex;align-items:center;gap:18px}
+.ring svg{width:96px;height:96px;flex:none}
+.ring h2{margin:0;font-size:28px}
+.area{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px}
+.area span:first-child{flex:1}
+.area .yes{display:flex;gap:6px;align-items:center;color:var(--calm);font-weight:800;font-size:13px}
+.area .yes .ico{width:18px;height:18px}
+.area .no{color:var(--muted);font-size:13px}
+.day{display:flex;width:100%;text-align:left;margin-top:8px;background:var(--card);align-items:center;gap:8px;font-weight:600}
+.day b{flex:1;font-weight:600}
+/* settings */
+.group{background:var(--card);border-radius:20px;padding:2px 16px;margin-top:8px}
+.group>summary{min-height:60px;font-weight:800}
+.group>summary span{flex:1}
+.group[open]{padding-bottom:14px}
+.group h3:first-of-type{margin-top:4px}
+.days{display:flex;gap:6px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.days label{display:flex;gap:6px;align-items:center;min-height:48px;padding:0 12px;background:var(--soft);border-radius:14px}
+.days input{width:20px;height:20px;min-height:0}
+.lang{display:flex;gap:8px;margin:8px 0}.lang button{padding:6px 18px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.linkbtn{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;background:var(--soft);border-radius:14px;color:inherit;text-decoration:none;font-weight:600}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td{border-top:1px solid var(--line);padding:6px 0}td+td{padding-left:8px}td:last-child{text-align:right}
+#chart text{fill:var(--muted);font-size:11px}
+/* timer */
+#player{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 16px 14px;text-align:center;overflow:auto;z-index:5}
+#player>*{width:100%;max-width:440px;flex:none}
+.phead{display:flex;align-items:center;gap:8px}
+#pquit{background:var(--card);min-width:84px;border-radius:24px}
+#pphase{flex:1;font:800 24px var(--display)}
+#pleft{min-width:84px;text-align:right;margin:0}
+.pbar{display:flex;gap:8px}
+.pbar span{flex:1;font-size:12px;color:var(--muted);text-align:center}
+.pbar span b{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:2px}
+.pbar i{display:block;height:100%;width:0;background:var(--accent)}
+.pcard{background:var(--card);border-radius:24px;padding:12px}
+#pfig{width:100%}#pfig svg{max-height:26vh;margin:0 auto}
+#pname{margin:6px 0 0;font-size:23px}
+#pstep{margin:0}
+#phow{font-size:16px;margin:0}
+#pclock{font:800 88px/1 var(--display);font-variant-numeric:tabular-nums}
+#player.work #pphase,#player.work #pclock{color:var(--accent)}
+#player.rest #pphase,#player.rest #pclock{color:var(--calm)}
+#player.rest{background:color-mix(in srgb,var(--calm) 18%,var(--bg))}#player.rest #pfig{opacity:.35}#player.rest #pphase{font-size:30px}
+#pgrid{display:grid;grid-template-columns:repeat(6,18px);gap:6px;justify-content:center}
+#pgrid i{height:10px;border-radius:3px;border:1px solid var(--muted)}
+#pgrid i.on{background:var(--calm);border-color:var(--calm)}
+#pgrid i.now{border:2px solid var(--accent)}
+#pnext{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14px;background:var(--card);border-radius:16px;padding:4px 14px;min-height:56px;margin-top:auto}
+#pnext:empty{display:none}
+.ctl{display:flex;gap:8px}
+.ctl button{background:var(--card);min-height:64px;min-width:64px;display:flex;align-items:center;justify-content:center}
+.ctl #ppause{flex:1;background:var(--accent);color:var(--on);font:800 22px var(--display)}
+#phurt{background:none;min-height:44px}
+#player .rate button{background:var(--card)}
+#player .rate button[aria-pressed="true"]{background:var(--calm)}
+/* lock screen */
+#lock{max-width:360px;margin:0 auto;padding:48px 16px;display:flex;flex-direction:column;gap:12px}
+/* wide screens: Fold inner display and Chromebook */
+@media (min-width:700px){
+nav{top:0;right:auto;width:96px;flex-direction:column;justify-content:flex-start;gap:8px;padding:20px 4px;border-top:0;border-right:1px solid var(--line)}
+nav button{flex:none;width:100%}
+main{max-width:1180px;padding:12px 24px 32px 120px}
+.daterow{max-width:440px}
+.strip{max-width:440px}
+.daygrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"today list" "safety list" "after list";grid-template-rows:auto auto 1fr;column-gap:20px;align-items:start}
+.today{grid-area:today}.safety{grid-area:safety}#list{grid-area:list}.after{grid-area:after}
+#v-day .areas-card{display:block}
+#v-week .weekgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+#v-set,#v-weight{max-width:640px}
+}
+@media (min-width:700px) and (orientation:landscape),(min-width:660px) and (min-height:600px){
+#player{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;align-content:center;column-gap:24px;justify-items:center}
+#player>*{grid-column:2}
+#player>.phead,#player>.pbar{grid-column:1/-1;max-width:900px}
+#player>.pcard{grid-column:1;grid-row:3/12;align-self:center;max-width:520px}
+#pfig svg{max-height:56vh}
+}
+@media (prefers-reduced-motion:reduce){.tswitch .track i{transition:none}}
+
+#wiz{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:6}#wizbox{max-width:440px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:12px}
+.wfield{display:flex;flex-direction:column;gap:4px}.wfield input,.wfield select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.wnav button{flex:1}.wnav .primary{flex:2}.wskip{background:none;border:0;color:var(--muted);text-decoration:underline}
+</style>
+</head>
+<body>
+<form id="lock" hidden>
+<h1>May the Core Be With You</h1>
+<label for="lock-who" data-es="¿Quién entrena?">Who is training?</label><select id="lock-who"></select>
+<input type="password" id="lock-pin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" aria-label="PIN">
+<button class="primary" type="submit" data-es="Abrir">Open</button>
+<p class="small" id="lock-msg" role="status"></p>
+</form>
+<main id="app">
+<header class="top"><h1>May the Core</h1>
+<button type="button" id="theme" class="tswitch" role="switch" aria-checked="false" aria-label="Night mode" data-es-aria-label="Modo noche"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg><span class="track"><i></i></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+<button type="button" id="me" class="avatar" aria-label="Who is training" data-es-aria-label="Quién entrena">Me</button></header>
+<button type="button" id="gquick" hidden>Sync now</button>
+<nav aria-label="Main">
+<button type="button" id="t-day" aria-pressed="true"><span class="pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg></span><span data-es="Hoy">Today</span></button>
+<button type="button" id="t-week" aria-pressed="false"><span class="pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span data-es="Semana">Week</span></button>
+<button type="button" id="t-weight" aria-pressed="false"><span class="pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-7"/></svg></span><span data-es="Peso">Weight</span></button>
+<button type="button" id="t-set" aria-pressed="false"><span class="pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span data-es="Ajustes">Settings</span></button>
+</nav>
+
+<section id="v-day">
+<div class="daterow">
+<button id="prev" aria-label="Previous day" data-es-aria-label="Día anterior">&#8249;</button>
+<input type="date" id="date" min="2027-01-01" max="2027-12-31" aria-label="Workout day" data-es-aria-label="Día de entrenamiento">
+<button id="next" aria-label="Next day" data-es-aria-label="Día siguiente">&#8250;</button>
+</div>
+<div class="strip" id="strip-day"></div>
+<div class="daygrid">
+<div class="card today">
+<p class="kicker" id="meta"></p>
+<h2 id="focus"></h2>
+<button class="primary" id="start">Start workout</button>
+<details id="opts"><summary class="chev"><span id="optsum"></span></summary>
+<div class="row"><label for="level" data-es="Hoy me siento para">Today feels like</label>
+<select id="level"><option value="-1" data-es="Ritmo más suave">Easier pace</option><option value="0" selected data-es="Ritmo del plan">Planned pace</option><option value="1" data-es="Ritmo más fuerte">Harder pace</option></select></div>
+<div class="row"><label for="rb" data-es="Descanso entre ejercicios">Break between exercises</label><select id="rb"></select></div>
+<div class="row"><label for="sb" data-es="Descanso entre series">Break between sets</label><select id="sb"></select></div>
+<p class="small" id="bnote"></p>
+<div class="row"><label class="check"><input type="checkbox" id="sound" checked><span data-es="Pitidos">Beeps</span></label><label class="check"><input type="checkbox" id="voice" checked><span data-es="Nombres en voz alta">Spoken names</span></label></div>
+</details>
+<p id="tally" role="status"></p>
+</div>
+<details class="safety"><summary><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 20H3zM12 10v4M12 17.2v.1"/></svg><span data-es="¿Dolor de pecho, mareo o falta de aire inusual? Para.">Chest pain, dizziness or unusual breathlessness? Stop.</span><u data-es="Más">More</u></summary>
+<div class="stop" data-es="<b>Para de inmediato</b> si sientes dolor o presión en el pecho, mareo, falta de aire inusual o el corazón acelerado o irregular. Si no se pasa rápido, llama al número de emergencias de tu país. Ante un dolor agudo en una articulación, hinchazón o si una articulación te falla, deja ese ejercicio."><b>Stop at once</b> for chest pain or pressure, dizziness, unusual breathlessness, or a racing or irregular heartbeat. If it does not pass quickly, call your local emergency number. For sharp joint pain, swelling or a joint giving way, stop that move.</div></details>
+<div id="list"></div>
+<div class="after">
+<div class="card"><b data-es="¿Cómo te fue?">How did it go?</b>
+<div class="rate" id="rate-day"></div>
+<p class="rate"><button type="button" id="copy" data-es="Copiar nota del entrenamiento">Copy workout note</button></p>
+<p class="small" id="note" role="status"></p></div>
+<div class="card" id="avoided" hidden></div>
+<div class="card areas-card"><h3 data-es="Zonas del cuerpo esta semana">Body areas this week</h3><div id="dareas"></div></div>
+</div>
+</div>
+</section>
+
+<section id="v-week" hidden><h2 id="wtitle"></h2><p class="sub" id="wnote"></p><div class="strip" id="strip-week"></div>
+<div class="weekgrid"><div><div class="card ring" id="wring"></div>
+<div class="card"><h3 data-es="Zonas del cuerpo">Body areas</h3><div id="wareas"></div></div></div>
+<div id="days"></div></div></section>
+
+<section id="v-weight" hidden>
+<h2 data-es="Pesaje">Weigh-in</h2>
+<p class="sub" data-es="Siempre a la misma hora, idealmente en la mañana, después de ir al baño y antes del desayuno. Con un pesaje diario el peso real es más preciso; una vez por semana también sirve.">Same time each time, ideally in the morning, after the toilet and before breakfast. Weighing daily gives the best true weight; once a week works too.</p>
+<form id="form" class="row">
+<input type="date" id="wdate" aria-label="Date of weigh-in" data-es-aria-label="Fecha del pesaje" required>
+<input type="number" id="kg" inputmode="decimal" step="0.1" min="30" max="350" placeholder="kg" aria-label="Weight in kilograms" data-es-aria-label="Peso en kilogramos" style="width:100px" required>
+<button type="submit" data-es="Guardar">Save</button>
+</form>
+<div class="card" id="height-card">
+<form id="hform" class="row" novalidate><label for="height-in" data-es="Tu estatura (cm), para calcular el IMC">Your height (cm), to work out BMI</label><input type="text" id="height-in" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="cm" style="width:100px"><button type="submit" data-es="Guardar estatura">Save height</button></form>
+<div class="row" id="hshow" hidden><span id="htext"></span><button type="button" id="hedit" data-es="Cambiar">Change</button></div>
+<p class="small" id="hmsg" role="status"></p>
+</div>
+<p class="small" id="status" role="status"></p>
+<div class="card" id="trend" hidden><p id="true" style="margin:0 0 2px;font:700 26px var(--display)" hidden></p><details id="how"><summary class="chev small"><span data-es="Cómo se calcula">How it is worked out</span></summary><p id="truenote" class="small" hidden></p></details><p id="summary" style="margin:0 0 6px"></p><p id="bmi" style="margin:0 0 6px" hidden></p><div id="chart"></div></div>
+<table id="entries"></table>
+<p class="small" data-es="Entre 0,5 y 1 kg por semana es un ritmo seguro habitual. Los pequeños cambios de un día a otro son normales, así que mira la línea a lo largo de varias semanas.">About 0.5 to 1 kg a week is a common safe pace. Small day-to-day swings are normal, so watch the line over several weeks.</p>
+</section>
+
+<section id="v-set" hidden>
+<details class="group" id="g-people"><summary class="chev"><span data-es="Quién entrena">Who is training</span></summary>
+<p class="small" id="whoami"></p>
+<div class="row"><select id="who" aria-label="Person" data-es-aria-label="Persona"></select><input type="text" id="pname-in" maxlength="30" placeholder="Name" aria-label="Name" data-es-placeholder="Nombre" data-es-aria-label="Nombre" style="width:130px"><button type="button" id="rename" data-es="Cambiar nombre">Rename</button><button type="button" id="addp" data-es="Agregar persona">Add person</button></div>
+<div class="row"><input type="password" id="pin-new" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4 to 8 digits" aria-label="New PIN" data-es-placeholder="4 a 8 dígitos" data-es-aria-label="PIN nuevo" style="width:150px"><button type="button" id="pin-set">Set PIN</button><button type="button" id="pin-off" hidden data-es="Quitar PIN">Remove PIN</button></div>
+<p class="small" id="pin-state"></p>
+<p class="small" id="pstatus" role="status"></p></details>
+<details class="group" id="g-lang"><summary class="chev"><span data-es="Idioma">Language</span></summary>
+<div class="lang" id="lang" role="group" aria-label="Language / Idioma" hidden><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button></div></details>
+<details class="group" id="g-plan"><summary class="chev"><span data-es="Tu plan">Your plan</span></summary>
+<p class="small" id="pnow"></p>
+<div class="row"><label for="ability" data-es="Nivel">Level</label><select id="ability"><option value="beginner" data-es="Principiante">Beginner</option><option value="intermediate" data-es="Intermedio">Intermediate</option><option value="advanced" data-es="Avanzado">Advanced</option></select></div>
+<p class="small" id="lnote"></p>
+<div class="row"><label for="from-date" data-es="Desde">From</label><input type="date" id="from-date" min="2027-01-01" max="2027-12-31"></div>
+<div class="row"><button type="button" id="plan-change" data-es="Cambiar nivel desde esa fecha">Change level from this date</button><button type="button" id="plan-new" data-es="Empezar un plan nuevo">Start a new plan</button></div>
+<p class="small" data-es="Los días anteriores a esa fecha quedan como estaban. Un plan nuevo vuelve a la semana 1 con otra combinación de ejercicios.">Days before that date stay as they were. A new plan goes back to week 1 with a different mix of exercises.</p>
+<p class="small" id="plmsg" role="status"></p>
+<h3 data-es="Articulaciones delicadas">Sore joints</h3>
+<fieldset class="days" id="sorebox" aria-label="Sore joints" data-es-aria-label="Articulaciones delicadas"></fieldset>
+<p class="small" data-es="Los ejercicios que cargan una articulación marcada se cambian por otros. Esto no es un consejo médico.">Moves that load a ticked joint are swapped for others. This is not medical advice.</p></details>
+<details class="group" id="g-goals"><summary class="chev"><span data-es="Objetivos y zonas">Goals and focus areas</span></summary>
+<h3 data-es="Objetivos">Goals</h3>
+<fieldset class="days" id="goalbox" aria-label="Your goals" data-es-aria-label="Tus objetivos"></fieldset>
+<h3 data-es="Zonas a reforzar">Focus areas</h3>
+<fieldset class="days" id="areabox" aria-label="Areas to focus on" data-es-aria-label="Zonas a reforzar"></fieldset>
+<p class="small" id="anote" role="status"></p></details>
+<details class="group" id="g-time"><summary class="chev"><span data-es="Tiempo y días de entrenamiento">Time and training days</span></summary>
+<h3 data-es="Tiempo por día">Time per day</h3>
+<div class="row"><select id="minutes" aria-label="Minutes per day" data-es-aria-label="Minutos por día"><option value="10" data-es="10 minutos">10 minutes</option><option value="15" data-es="15 minutos">15 minutes</option><option value="20" data-es="20 minutos">20 minutes</option><option value="30" data-es="30 minutos">30 minutes</option><option value="45" data-es="45 minutos (avanzado)">45 minutes (advanced)</option><option value="60" data-es="60 minutos (avanzado)">60 minutes (advanced)</option></select></div>
+<p class="small" id="mnote"></p>
+<h3 data-es="Días de entrenamiento">Training days</h3>
+<fieldset class="days" id="daybox" aria-label="Days of the week you train" data-es-aria-label="Días de la semana que entrenas"></fieldset>
+<p class="small" id="dnote" role="status"></p></details>
+<details class="group" id="g-rem"><summary class="chev"><span data-es="Recordatorio diario">Daily reminder</span></summary>
+<p class="small" data-es="Agrega a tu calendario un evento que se repite en tus días de entrenamiento, con el enlace de esta app. El aviso te lo da tu calendario.">Adds a repeating event on your training days to your calendar, with this app's link. Your calendar does the reminding.</p>
+<div class="row"><label for="rtime" data-es="Hora">Time</label><input type="time" id="rtime" required></div>
+<div class="row"><a id="gcal" class="linkbtn" target="_blank" rel="noopener" data-es="Agregar a Google Calendar">Add to Google Calendar</a><button type="button" id="ics" data-es="Archivo para iPhone u otro calendario">File for iPhone or other calendar</button></div>
+<p class="small" id="rnote"></p></details>
+<details class="group" id="g-sync"><summary class="chev"><span data-es="Sincronizar con Google Drive">Sync with Google Drive</span></summary>
+<p class="small" data-es="Mantiene iguales los registros de una persona en sus propios dispositivos, en una carpeta oculta de la app en su propio Google Drive.">Keeps one person's records the same on their own devices, in a hidden app folder of their own Google Drive.</p>
+<div class="row" id="sync-setup"><input type="text" id="gcid" placeholder="Google sign-in ID" aria-label="Google sign-in ID" data-es-placeholder="ID de acceso de Google" data-es-aria-label="ID de acceso de Google" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1"><button type="button" id="gsave" data-es="Guardar">Save</button></div>
+<div class="row"><button type="button" id="gconnect" hidden data-es="Conectar Google Drive">Connect Google Drive</button><button type="button" id="gnow" hidden data-es="Sincronizar ahora">Sync now</button><button type="button" id="goff" hidden data-es="Desconectar">Disconnect</button><button type="button" id="glink" hidden data-es="Copiar enlace de configuración">Copy setup link</button><button type="button" id="gchange" hidden data-es="Cambiar ID de acceso">Change sign-in ID</button></div>
+<p class="small" id="gstate" role="status" style="overflow-wrap:anywhere"></p>
+<details class="move"><summary class="chev" data-es="Cómo configurar la sincronización, paso a paso">How to set up syncing, step by step</summary><div class="body" id="ghelp" style="overflow-wrap:anywhere"></div></details></details>
+<details class="group" id="g-backup"><summary class="chev"><span data-es="Copia de seguridad">Backup</span></summary>
+<div class="row tools"><button type="button" id="backup" data-es="Guardar una copia">Save a backup</button><label for="restore" data-es="Restaurar una copia">Restore a backup</label><input type="file" id="restore" accept="application/json,.json"></div></details>
+<p><button type="button" id="rerun" data-es="Repetir la configuración inicial">Run the setup again</button></p>
+<p class="sub" id="tagline">20 minutes a day, 2027. No jumping, no equipment.</p>
+<p><button type="button" id="install" hidden data-es="Instalar esta app">Install this app</button></p>
+</section>
+<p class="small"><a href="privacy.html" data-es-href="privacy.html#es" data-es="Política de privacidad" style="color:var(--calm)">Privacy policy</a></p>
+</main>
+
+<div id="wiz" hidden role="dialog" aria-label="Setup" data-es-aria-label="Configuración"><div id="wizbox"></div></div>
+<div id="player" hidden role="dialog" aria-label="Workout timer" data-es-aria-label="Temporizador del entrenamiento">
+<div class="phead"><button type="button" id="pquit">End</button><div id="pphase"></div><p class="small" id="pleft"></p></div>
+<div class="pbar" id="pbar"><span><b><i></i></b><em style="font-style:normal" data-es="Calentamiento">Warm-up</em></span><span><b><i></i></b><em style="font-style:normal" data-es="Circuito">Circuit</em></span><span><b><i></i></b><em style="font-style:normal" data-es="Vuelta a la calma">Cool-down</em></span></div>
+<div class="pcard"><div id="pfig"></div><h3 id="pname"></h3><p class="small" id="pstep"></p></div>
+<p id="phow"></p>
+<div id="pclock"></div>
+<div id="pgrid" aria-hidden="true"></div>
+<div id="pnext"></div>
+<div id="rate-end" class="rate" hidden></div>
+<div class="ctl"><button type="button" id="pback" aria-label="Back" data-es-aria-label="Atrás"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 6-8 6 8 6zM6 6v12"/></svg></button><button type="button" id="ppause">Pause</button><button type="button" id="pskip" aria-label="Skip" data-es-aria-label="Saltar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 8 6-8 6zM18 6v12"/></svg></button></div>
+<button type="button" id="phurt" class="hurt" data-es="Me duele: cambiarlo">This hurts: swap it</button>
+</div>
+
+<script src="upload-2e971453c2ffee6a.js"></script>
+<script src="upload-c52ca2a0f8945ab8.js"></script>
+<script>
+// Spanish (Latin American) for the installable app. Inlined by make_app.py ahead of the page's script.
+// x: id -> [name, how, easier, harder]. t: short labels, keyed by the English text the code uses.
+window.ES={x:{
+seatMarch:['Marcha sentada','Siéntate erguido cerca del borde de una silla o de la cama. Sube un poco una rodilla, bájala y luego la otra.','Levanta solo el talón.','Sube más las rodillas y mueve los brazos.'],
+ankle:['Círculos con el tobillo','Siéntate erguido y estira un poco una pierna. Dibuja círculos lentos con el pie, en los dos sentidos. Cambia de pie a la mitad.','Deja el talón en el piso y gira el pie con suavidad.','Levanta el pie del piso mientras haces los círculos.'],
+toeSeat:['Puntas arriba, sentado','Siéntate erguido con los pies planos. Levanta las puntas sin despegar los talones y bájalas. Después levanta los talones.','Levanta menos.','Hazlo de pie, apoyado en la pared.'],
+armCircle:['Círculos con los brazos','Brazos abiertos a los lados. Haz círculos pequeños hacia adelante y luego hacia atrás.','Siéntate o baja un poco los brazos.','Haz círculos más grandes.'],
+hugOpen:['Abrir y abrazar','Abre bien los brazos y luego abrázate. Alterna el brazo que queda encima.','Mantén los codos abajo.','Hazlo de pie, marchando despacio.'],
+slowMarch:['Marcha lenta','Camina en el mismo sitio moviendo los brazos. Apoya cada pie con suavidad.','Apóyate en la pared o marcha sentado.','Sube más las rodillas.'],
+heelDig:['Toques de talón al frente','Toca el piso con un talón delante de ti, regrésalo y luego el otro.','Apóyate en la pared o hazlo sentado.','Añade flexiones de brazos.'],
+sway:['Balanceo de lado a lado','Pies un poco más separados que las caderas. Pasa el peso despacio de un pie al otro.','Balancéate menos y apóyate en una silla.','Despega un poco del piso el pie libre.'],
+sitStand:['Sentarse y pararse','Siéntate cerca del borde de la cama o de una silla. Inclínate hacia adelante, empuja con los talones y ponte de pie. Vuelve a sentarte despacio.','Usa un asiento más alto y ayúdate con las manos.','No uses las manos.'],
+miniSquat:['Mini sentadilla con apoyo','Agárrate de un escritorio o de la pared. Lleva las caderas atrás, dobla un poco las rodillas y sube. Los talones no se despegan.','Baja todavía menos. Para antes de que duela la rodilla.','Sostén 2 segundos abajo.'],
+kneeExt:['Extensión de rodilla sentado','Siéntate erguido. Estira despacio una rodilla, aprieta el muslo y baja. Alterna las piernas.','Levanta el pie solo hasta la mitad.','Sostén la pierna recta 3 segundos.'],
+hamCurl:['Talón atrás, de pie','Agárrate de la pared. Dobla una rodilla para llevar el talón hacia el glúteo, baja y cambia de pierna.','Levanta poco el talón.','Baja en 3 segundos, despacio.'],
+sideLeg:['Elevación lateral de pierna','Agárrate de la pared o del respaldo de una silla. Sube una pierna recta hacia el lado y bájala despacio. Cambia de lado a la mitad.','Solo desliza la punta del pie por el piso.','Sostén 2 segundos arriba.'],
+kickBack:['Patada atrás de pie','Agárrate de la pared. Aprieta el glúteo y lleva una pierna recta hacia atrás. Cambia de lado a la mitad.','Solo toca el piso atrás con la punta.','Sostén 2 segundos atrás.'],
+calfRaise:['Elevación de talones','Agárrate de la pared. Súbete en la punta de los dos pies y baja despacio. Mantén los tobillos derechos, sin que se vayan hacia afuera.','Sube poco y carga más peso en las manos.','Pausa de 2 segundos arriba.'],
+toeRaise:['Puntas arriba en la pared','Apoya la espalda en la pared con los talones un paso adelante. Levanta las puntas hacia las espinillas y baja.','Hazlo sentado.','Sostén las puntas arriba 3 segundos.'],
+wallSit:['Deslizamiento corto en la pared','Espalda en la pared y pies adelante. Baja solo un poco, sostén un momento y sube.','Baja todavía menos. Sáltalo si las rodillas se quejan.','Sostén más tiempo abajo, sin bajar más.'],
+stepBack:['Toque de punta atrás','Agárrate de la pared. Lleva un pie atrás y toca el piso con la punta, con la rodilla de adelante suelta. Regresa y cambia.','Da un paso muy corto.','Apóyate en la pared con un solo dedo.'],
+balance:['Equilibrio con apoyo','Agárrate de la pared. Despega apenas un pie del piso y quédate quieto. Cambia a la mitad.','Deja esa punta tocando el piso.','Suelta la pared unos segundos.'],
+hinge:['Bisagra de cadera','Manos en las caderas y rodillas sueltas. Lleva el glúteo atrás e inclina el pecho con la espalda recta. Vuelve a subir.','Inclínate solo un poco.','Brazos cruzados y 3 segundos para bajar.'],
+wallPush:['Flexiones en la pared','Manos en la pared a la altura del pecho. Dobla los codos para acercar el pecho y empuja para alejarte.','Párate más cerca de la pared.','Aleja más los pies.'],
+closePush:['Flexiones cerradas en la pared','Manos juntas en la pared, un poco más abajo. Mantén los codos cerca de las costillas al doblar y empujar.','Párate más cerca de la pared.','Baja en 3 segundos, despacio.'],
+wallPlank:['Plancha en la pared','Antebrazos en la pared y pies hacia atrás. Forma una línea recta, aprieta el abdomen y respira.','Párate más cerca de la pared.','Aleja más los pies.'],
+taps:['Toques de hombro en la pared','Manos en la pared. Levanta una mano para tocar el hombro contrario, regrésala y luego la otra. Las caderas no se mueven.','Párate más cerca de la pared.','Aleja más los pies.'],
+press:['Alcance por encima de la cabeza','Siéntate o párate erguido. Empieza con las manos junto a los hombros, estira hacia arriba y baja.','Sube solo hasta donde te sea cómodo.','Tarda 3 segundos en bajar.'],
+chest:['Presión de palmas','Junta las palmas con fuerza frente al pecho, empújalas al frente y regresa. Sigue respirando.','Aprieta con más suavidad.','Aprieta más fuerte y ve más despacio.'],
+sideRaise:['Elevación lateral de brazos','Brazos a los lados. Súbelos estirados hasta la altura de los hombros y baja despacio.','Dobla los codos.','Sostén 2 segundos a la altura de los hombros.'],
+wPull:['Jalón de brazos','Estira los brazos arriba en forma de Y. Baja los codos hacia las costillas y junta los omóplatos.','Hazlo sentado, con menos recorrido.','Sostén 2 segundos apretando.'],
+angel:['Ángeles en la pared','Espalda en la pared, codos doblados y abiertos. Desliza los brazos hacia arriba hasta donde te sea cómodo y bájalos.','Separa un poco el cuerpo de la pared.','No despegues las muñecas de la pared.'],
+row:['Remo inclinado','Rodillas sueltas, pecho inclinado y espalda recta. Lleva los codos atrás y aprieta entre los hombros.','Siéntate e inclínate un poco.','Sostén 2 segundos apretando.'],
+elbowPush:['Empuje de codos en la pared','Recuéstate en la pared con la parte alta de la espalda y los codos doblados atrás. Empuja la pared con los codos para separar el cuerpo.','Deja los talones más cerca de la pared.','Aleja más los talones de la pared.'],
+wallBird:['Alcance de brazo y pierna','Mano izquierda en la pared. Estira el brazo derecho arriba mientras la pierna izquierda va atrás. Cambia a la mitad.','Mueve solo la pierna o solo el brazo.','Sostén el alcance 3 segundos.'],
+backLift:['Elevación de espalda boca abajo','Acuéstate boca abajo en la cama o en el piso, con los brazos a los lados. Levanta el pecho unos centímetros y baja.','Levanta apenas la cabeza y los hombros.','Sostén 3 segundos arriba.'],
+kneeLift:['Abdominal de pie con rodilla','Brazos arriba. Sube una rodilla mientras bajas los codos hacia ella. Alterna.','Agárrate de la pared con una mano o siéntate.','Ve más despacio y aprieta abajo.'],
+seatKnee:['Rodillas arriba sentado','Siéntate cerca del borde, manos en el asiento, y recuéstate un poco. Sube las rodillas con el abdomen firme y baja.','Sube una rodilla a la vez.','Sube las dos sin tocar el piso entre repeticiones.'],
+sideBend:['Inclinación lateral de pie','Pies separados. Desliza una mano por la pierna y pasa el otro brazo por encima. Sube y cambia de lado.','Deja las dos manos en las caderas.','Los dos brazos arriba.'],
+lyingMarch:['Marcha acostado','Boca arriba con las rodillas dobladas. Con el abdomen firme, sube un pie hasta que la rodilla quede sobre la cadera y baja. Alterna.','Despega apenas el pie de la cama.','Estira los brazos hacia el techo.'],
+deadBug:['Brazo y talón contrarios','Boca arriba, brazos al techo y rodillas sobre las caderas. Lleva un brazo atrás mientras baja el talón contrario. Alterna.','Mueve solo las piernas.','Estira más la pierna que baja.'],
+bridge:['Puente de glúteos','Boca arriba, rodillas dobladas y pies planos. Aprieta el glúteo, sube las caderas y baja despacio.','Sube solo un poco.','Sostén 3 segundos arriba.'],
+heelSlide:['Deslizamiento de talón','Boca arriba con las piernas estiradas. Desliza un talón hacia el glúteo y regrésalo. Alterna.','Desliza solo una parte.','Desliza el talón sin apoyarlo en la cama.'],
+legRaise:['Elevación de pierna recta','Boca arriba con una rodilla doblada. Aprieta el otro muslo y sube esa pierna recta hasta la altura de la rodilla. Cambia a la mitad.','Solo aprieta el muslo y levanta un poco el talón.','Sostén 3 segundos arriba.'],
+sideLie:['Elevación de pierna de lado','Acuéstate de lado con el brazo de abajo bajo la cabeza. Sube la pierna de arriba, recta, y bájala. Cambia de lado a la mitad.','Sube solo unos centímetros.','Sostén 3 segundos arriba.'],
+calfStretch:['Estiramiento de pantorrilla','Manos en la pared y un pie atrás con el talón apoyado. Inclínate hasta sentir que se estira la pantorrilla. Cambia a la mitad.','Acerca el pie de atrás.','Sostén más tiempo.'],
+hamStretch:['Estiramiento posterior del muslo','Siéntate cerca del borde con una pierna recta y el talón apoyado. Inclínate hacia adelante con la espalda recta. Cambia a la mitad.','Inclínate menos.','Inclínate un poco más.'],
+chestOpen:['Apertura de pecho','Manos detrás de la espalda baja. Lleva los hombros atrás y sube el pecho.','Manos en las caderas y codos atrás.','Entrelaza las manos detrás de ti.'],
+cross:['Estiramiento de hombro','Cruza un brazo frente al pecho y sujétalo con el otro. Cambia a la mitad.','Sostenlo más abajo.','Sostén más tiempo.'],
+triceps:['Estiramiento de tríceps','Baja una mano por la espalda y guía suavemente el codo con la otra. Cambia a la mitad.','No uses la mano de ayuda.','Llega un poco más abajo.'],
+sideStretch:['Estiramiento lateral','Sube un brazo y llévalo por encima hacia un lado; sostén. Cambia a la mitad.','Hazlo sentado.','Llega un poco más lejos.'],
+kneeHug:['Abrazo de muslo acostado','Boca arriba. Sujeta un muslo por detrás y acércalo con suavidad, solo hasta donde la rodilla lo permita. Cambia a la mitad.','Deja el otro pie en la cama y jala menos.','Sostén más tiempo.'],
+breathe:['Respiración lenta','Inhala mientras los brazos suben y exhala mientras bajan.','Siéntate.','Haz cada respiración más lenta.'],
+punches:['Golpes de pie','Párate con un pie un poco adelante y los puños arriba. Golpea al frente con un brazo y luego con el otro. No bloquees el codo.','Golpea más despacio o siéntate.','Golpea más rápido, con el abdomen firme.'],
+seatPunch:['Golpes sentado','Siéntate erguido cerca del borde. Golpea al frente con un brazo y luego con el otro.','Golpea más despacio.','Golpea más rápido.'],
+stepReach:['Paso al lado y alcance','Da un paso corto al lado y empuja los dos brazos al frente. Regresa y ve hacia el otro lado.','Toca el piso con la punta sin pasar el peso.','Da un paso más amplio.'],
+uppercut:['Golpes hacia arriba','Codos junto a las costillas. Golpea hacia arriba, a la altura del mentón, con un brazo y luego con el otro.','Golpes más cortos y lentos.','Golpea más rápido.'],
+chop:['Hachazo de pie','Manos juntas sobre un hombro. Bájalas cruzando el cuerpo hasta la cadera contraria, con el abdomen firme. Cambia a la mitad.','Muévelas solo del hombro a la cintura.','Ve más despacio, con el abdomen más firme.'],
+curlUp:['Abdominal corto','Boca arriba con las rodillas dobladas. Levanta un poco la cabeza y los hombros, deslizando las manos hacia las rodillas, y baja.','Levanta solo la cabeza.','Sostén 2 segundos arriba.'],
+sidePlank:['Plancha lateral en la pared','Párate de lado, antebrazo en la pared y pies un poco separados de ella. Mantén una línea recta y sostén. Cambia a la mitad.','Párate más cerca de la pared.','Aleja más los pies.'],
+deskPlank:['Plancha en el escritorio','Manos en el borde de un escritorio firme y pies atrás. Mantén una línea recta y sigue respirando.','Usa la pared.','Levanta una mano un segundo cada vez.'],
+deskPush:['Flexiones en el escritorio','Manos en el borde de un escritorio firme que no se deslice. Dobla los codos para bajar el pecho y empuja para subir.','Vuelve a las flexiones en la pared.','Baja en 3 segundos, despacio.'],
+doubleKnee:['Doble elevación de rodillas','Boca arriba con las rodillas dobladas. Aprieta el abdomen, lleva las dos rodillas sobre las caderas y baja un pie a la vez.','Sube una pierna a la vez.','Sube y baja los dos pies juntos.'],
+longBug:['Brazo y pierna contrarios','Boca arriba, brazos al techo y rodillas sobre las caderas. Lleva un brazo atrás mientras la pierna contraria se estira abajo. Alterna.','Deja la rodilla doblada.','Lleva la pierna casi hasta rozar la cama.'],
+bridgeHold:['Puente sostenido','Sube las caderas en puente y quédate ahí, apretando el glúteo. Sigue respirando.','Baja, descansa y vuelve a subir.','Marcha despacio con los pies mientras sostienes.'],
+oneBridge:['Puente a una pierna','Haz el puente con un pie apoyado y la otra pierna estirada. Sube y baja despacio. Cambia a la mitad.','Usa los dos pies.','Sostén 2 segundos arriba.'],
+slowSit:['Pararse sin manos','Brazos cruzados sobre el pecho. Levántate del asiento y tarda tres segundos en volver a sentarte.','Usa un asiento más alto o las manos.','Usa un asiento un poco más bajo solo si tus rodillas están bien.'],
+squatHold:['Mini sentadilla sostenida','Agárrate de un escritorio o de la pared. Lleva las caderas atrás solo un poco y quédate quieto, con los talones abajo.','Queda más arriba. Para antes de que duela la rodilla.','Sostén un poco más, sin bajar más.'],
+superFwd:['Espalda arriba, brazos al frente','Acuéstate boca abajo con los brazos estirados al frente. Levanta el pecho y los brazos unos centímetros y baja.','Deja los brazos a los lados.','Sostén 3 segundos arriba.']
+},t:{
+'Legs and hips':'Piernas y caderas','Chest, shoulders and arms':'Pecho, hombros y brazos','Stomach and core':'Abdomen y zona media','Knees and ankles':'Rodillas y tobillos','Back and posture':'Espalda y postura','Full body':'Cuerpo completo','Easy day':'Día suave',
+'Start':'Inicio','Build':'Progreso','Strengthen':'Fortalecimiento','Stronger':'Más fuerte','Keep going':'Mantener',
+'Lose weight':'Bajar de peso','Build strength':'Ganar fuerza','Mobility and posture':'Movilidad y postura',
+'Knees':'Rodillas','Ankles':'Tobillos','Hips':'Caderas','Lower back':'Espalda baja','Shoulders':'Hombros','Wrists':'Muñecas',
+'Too easy':'Muy fácil','About right':'Adecuado','Too hard':'Muy difícil',
+'Monday':'Lun','Tuesday':'Mar','Wednesday':'Mié','Thursday':'Jue','Friday':'Vie','Saturday':'Sáb','Sunday':'Dom'
+}};
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id), PL=window.PLAN, X=PL.x;
+const raw={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rand=()=>Math.random().toString(36).slice(2,10);
+let people=raw.get('core-people');
+if(!Array.isArray(people)||!people.length){people=[{id:'me',uid:rand()+rand(),name:'Me'}];raw.set('core-people',people)}
+let who=raw.get('core-who');if(!people.some(p=>p.id===who))who=people[0].id;
+const person=()=>people.find(p=>p.id===who);
+const key=k=>k.replace(/^core-/,'core/'+who+'/');
+/* entries saved before people existed belong to the first one */
+const store={get(k){const v=raw.get(key(k));return v===null&&who==='me'?raw.get(k):v},set(k,v){raw.set(key(k),v)}};
+/* language: each person's choice on this device, otherwise the device's own */
+const ES=window.ES;
+const pickLang=()=>{const v=store.get('core-lang');return v==='es'||v==='en'?v:/^es/i.test((window.navigator&&navigator.language)||'')?'es':'en'};
+let es=!!ES&&pickLang()==='es';
+const L=(en,sp)=>es?sp:en, tr=s=>es&&ES.t[s]||s, cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const num=v=>es?v.toFixed(1).replace('.',','):v.toFixed(1);
+const nm=p=>p.name==='Me'?L('Me','Yo'):p.name;
+const EN={};Object.keys(X).forEach(i=>EN[i]={name:X[i].name,how:X[i].how,steps:X[i].steps,easy:X[i].easy,hard:X[i].hard});
+const draw=(e,u)=>{const s=figure(e,u);return es?s.replace(', position ',', posición '):s};
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date(), today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+const clamp=d=>d<PL.days[0].date?PL.days[0].date:d>PL.days[364].date?PL.days[364].date:d;
+const hot=window.claude&&window.claude.hot, saved=(hot&&hot.data)||{};
+let sel=clamp(saved.sel||today), tab=saved.tab||'day', adj=null,planAdj=null;
+const shift=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const nice=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString(es?'es-CO':'en-GB',Object.assign({timeZone:'UTC'},o));
+const idx=d=>PL.days.findIndex(x=>x.date===d);
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+/* each person picks minutes a day and training days; the week is rebuilt so all body areas still get worked */
+const SHAPE={10:{rounds:2,warm:4,warmS:30,cool:4,coolS:25},15:{rounds:3,warm:6,warmS:30,cool:4,coolS:35},20:{rounds:4,warm:6,warmS:40,cool:6,coolS:30},30:{rounds:7,warm:6,warmS:40,cool:6,coolS:30},45:{rounds:5,moves:12,warm:6,warmS:60,cool:6,coolS:50,gap:60},60:{rounds:5,moves:18,warm:6,warmS:60,cool:6,coolS:50,gap:60}};
+/* personal plans: own start date, level and sore joints. A level starts that many weeks into the year's plan */
+const FIRST='2027-01-01',LAST='2027-12-31',LEVELS={beginner:0,intermediate:7,advanced:31};
+const SORE={knees:['Knees',['sitStand','slowSit','miniSquat','squatHold','wallSit','stepBack','stepReach']],
+  ankles:['Ankles',['calfRaise','toeRaise','balance','stepReach','stepBack','sideLeg','kickBack']],
+  hips:['Hips',['sideLeg','sideLie','kickBack','oneBridge','bridgeHold','sitStand','slowSit']],
+  back:['Lower back',['backLift','superFwd','curlUp','longBug','doubleKnee','deskPlank','legRaise','wallBird']],
+  shoulders:['Shoulders',['deskPush','closePush','taps','press','sideRaise','deskPlank','superFwd','angel']],
+  wrists:['Wrists',['wallPush','closePush','taps','wallPlank','deskPlank','deskPush']]};
+/* each newer move carries the joints it loads */
+Object.entries({knees:'k',ankles:'a',hips:'h',back:'b',shoulders:'s',wrists:'w'}).forEach(([k,c])=>{SORE[k][1]=[...new Set(SORE[k][1].concat(Object.keys(X).filter(i=>(X[i].sore||'').includes(c))))]});
+const WEEK=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const THEMES={1:['Saturday'],2:['Saturday','Monday'],3:['Monday','Tuesday','Friday'],4:['Monday','Tuesday','Friday','Saturday'],5:['Monday','Tuesday','Wednesday','Friday','Saturday'],6:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const brk=v=>Number.isInteger(v)&&v>=5&&v<=15?v:0;
+function settings(){const x=store.get('core-settings')||{};const days=(x.days||[]).filter(d=>WEEK.includes(d));return{rt:/^([01]\d|2[0-3]):[0-5]\d$/.test(x.rt)?x.rt:'06:30',rb:brk(x.rb),sb:brk(x.sb),height:x.height>=100&&x.height<=230?x.height:undefined,start:/^2027-\d\d-\d\d$/.test(x.start)?x.start:FIRST,level:LEVELS[x.level]>=0?x.level:'beginner',mix:x.mix>0?Math.min(99,Math.floor(x.mix)):0,past:(Array.isArray(x.past)?x.past:[]).filter(p=>p&&/^2027-\d\d-\d\d$/.test(p.until)&&/^2027-\d\d-\d\d$/.test(p.start)&&LEVELS[p.level]>=0).sort((a,b)=>a.until<b.until?-1:1),sore:(Array.isArray(x.sore)?x.sore:[]).filter(k=>SORE[k]),minutes:SHAPE[x.minutes]?x.minutes:20,days:days.length?days:WEEK,goals:(Array.isArray(x.goals)?x.goals:['lose','strength']).filter(g=>GOALS[g]),areas:(x.areas||[]).filter(a=>AREAS[a])}}
+const setSetting=(k,v)=>store.set('core-settings',Object.assign(settings(),{[k]:v}));
+/* the first day this person's plans began */
+const firstDay=()=>{const s=settings();return s.past.length?s.past[0].start:s.start};
+const soreList=()=>[...new Set(settings().sore.flatMap(k=>SORE[k][1]))];
+const blocked=()=>[...new Set([...hurtList(),...soreList()])];
+/* weeks run Monday to Sunday; 1 January 2027 is a Friday, so the first one is short */
+const dow=i=>(i+4)%7, weekNo=i=>Math.floor((i+4)/7), weekStart=i=>i-dow(i);
+const block=i=>PL.days.slice(Math.max(0,weekStart(i)),weekStart(i)+7);
+/* the plan in force on a date: earlier ones are kept when the level changes or a new plan starts */
+const planFor=(date,st)=>st.past.find(p=>date<=p.until)||st;
+/* which day of the year's plan a person does on a date: their own week count and level, same weekday */
+function sourceDay(date){
+  const i=idx(date),p=planFor(date,settings()),s=Math.max(0,idx(p.start)),weeks=Math.max(0,weekNo(i)-weekNo(s));
+  let m=(weeks+LEVELS[p.level]+(dow(s)<4?1:0))*7-4+dow(i);
+  if(m<0)m+=7;
+  while(m>=PL.days.length)m-=63; /* past December, the last nine weeks repeat */
+  return{m,week:weeks+1,mix:p.mix||0};
+}
+/* a new plan keeps the shape of each week but draws a different set of moves */
+function remix(d,mix,m){
+  if(!mix)return d;
+  const phase=PL.phases.find(p=>p.name===d.phase),level=d.focus==='Easy day'?1:phase.level,skip=blocked(),c=d.circuit.slice();
+  c.forEach((id,j)=>{
+    const cats=X[id].cats,pool=PL.pools[cats.includes('C')?'C':cats[0]];if(!pool)return;
+    const lying=c.filter((x,k)=>k!==j&&X[x].posture===2).length;
+    const from=pool.filter(x=>!c.includes(x)&&!skip.includes(x)&&X[x].level<=level&&(lying<3||X[x].posture!==2));
+    if(from.length)c[j]=from[(mix*7919+m*31+j*101)%from.length];
+  });
+  return Object.assign({},d,{circuit:c.map((id,n)=>[X[id].posture,n,id]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])});
+}
+function changePlan(from,level,restart){
+  const st=settings(),cur={start:st.start,level:st.level,mix:st.mix};
+  const past=[];
+  let prev='';
+  for(const p of st.past.concat(Object.assign({until:LAST},cur))){
+    if(p.until<from){past.push(p);prev=p.until;continue}
+    /* nothing of a plan is kept when the change starts before it did */
+    const until=shift(from,-1);if(until>=FIRST&&until>=p.start&&(!prev||until>prev))past.push(Object.assign({},p,{until}));
+    break;
+  }
+  setSetting('past',past);setSetting('level',level);
+  if(restart){setSetting('start',from);setSetting('mix',(st.mix||0)+1)}
+}
+/* 45 and 60 minutes: more different moves, borrowed from the other days of that week */
+function lengthen(d,want,date){
+  if(!(want>d.circuit.length))return d;
+  const {m}=sourceDay(date),from=weekStart(m),skip=blocked(),level=d.focus==='Easy day'?1:PL.phases.find(p=>p.name===d.phase).level;
+  const c=d.circuit.slice(),pool=[];
+  [3,5,1,2,4,6].forEach(o=>{const day=PL.days[from+(m-from+o)%7];if(day)pool.push(...day.circuit)});
+  Object.values(PL.pools).forEach(p=>pool.push(...p));
+  for(const id of pool){if(c.length>=want)break;if(!c.includes(id)&&!skip.includes(id)&&X[id].level<=level)c.push(id)}
+  return Object.assign({},d,{circuit:c.map((id,n)=>[X[id].posture,n,id]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])});
+}
+/* goals and focus areas put more of the chosen work into each circuit, the same way every time */
+const GOALS={lose:'Lose weight',strength:'Build strength',mobility:'Mobility and posture'};
+const AREAS={L:'Legs and hips',U:'Chest, shoulders and arms',C:'Stomach and core',B:'Back and posture',A:'Knees and ankles'};
+const MAIN={'Legs and hips':'L','Chest, shoulders and arms':'U','Stomach and core':'C','Knees and ankles':'A','Back and posture':'B'};
+function emphasise(d,i){
+  const st=settings(),has=(id,k)=>X[id].cats.includes(k),want={};
+  const per=st.areas.length===1?3:st.areas.length<=3?2:1;
+  st.areas.forEach(k=>want[k]=per);
+  const lose=st.goals.includes('lose'),strong=st.goals.includes('strength');
+  if(lose&&!strong)want.K=3;
+  if(st.goals.includes('mobility')){want.B=Math.max(want.B||0,1);want.C=Math.max(want.C||0,1)}
+  const dropCardio=strong&&!lose;
+  if(!Object.keys(want).length&&!dropCardio)return d;
+  if(lose&&Object.keys(want).length)want.K=Math.max(want.K||0,1);
+  const main=MAIN[d.focus];if(main)want[main]=Math.max(want[main]||0,2);
+  const phase=PL.phases.find(p=>p.name===d.phase),level=d.focus==='Easy day'?1:phase.level;
+  const c=d.circuit.slice(),num=k=>c.filter(id=>has(id,k)).length;
+  const next=k=>{const pool=PL.pools[k],n=pool.length;for(let j=0;j<n;j++){const id=pool[(i+j)%n];if(!c.includes(id)&&X[id].level<=level&&!blocked().includes(id))return id}return null};
+  if(dropCardio)for(let j=0;j<c.length;j++)if(has(c[j],'K')&&!['L','U','B','C','A'].some(k=>has(c[j],k))){const id=next(['L','U','B','C'][(i+j)%4]);if(id)c[j]=id}
+  ['K','A','L','U','B','C'].forEach(k=>{
+    while(num(k)<(want[k]||0)){
+      const id=next(k);if(!id)break;
+      let v=-1;for(let j=c.length-1;j>=0;j--){const old=c[j];if(has(old,k))continue;
+        if(Object.keys(want).some(w=>has(old,w)&&!has(id,w)&&num(w)<=want[w]))continue;
+        if(has(old,'C')&&num('C')<=1&&!has(id,'C'))continue;v=j;break}
+      if(v<0)break;c[v]=id;
+    }});
+  return Object.assign({},d,{circuit:c.map((id,n)=>[X[id].posture,n,id]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])});
+}
+function planDay(date){
+  const s=sourceDay(date),own=remix(Object.assign({},PL.days[s.m],{date,week:s.week}),s.mix,s.m),st=settings(),week=block(s.m);
+  const mineDays=week.filter(d=>st.days.includes(d.weekday)),k=mineDays.findIndex(d=>d.weekday===own.weekday);
+  if(st.days.length===7||k<0)return Object.assign({},own,{off:k<0});
+  const found=week.find(d=>d.weekday===THEMES[st.days.length][k]),src=found?remix(found,s.mix,PL.days.indexOf(found)):own;
+  return Object.assign({},src,{date,weekday:own.weekday,week:own.week,phase:own.phase,work:own.work,rest:own.rest,off:false});
+}
+/* ratings lower or raise the pace from the next day; moves that hurt stay swapped until put back */
+const ratings=()=>store.get('core-ratings')||{};
+const hurtList=()=>store.get('core-avoid')||[];
+function stepFor(date){
+  const r=ratings();let step=0,easy=0;
+  Object.keys(r).filter(d=>d<date).sort().forEach(d=>{const x=r[d];
+    if(x.r==='hard'){step=Math.max(-2,step-1);easy=0}
+    else if(x.r==='easy'&&!(x.hurt||[]).length){easy++;if(easy===2){step=Math.min(2,step+1);easy=0}}
+    else easy=0});
+  return date<shift(settings().start,31)?Math.min(0,step):step;
+}
+function session(date){
+  const plan=adj&&(!adj.from||date>=adj.from)?adj:null, ps=plan?plan.paceStep||0:0, own=stepFor(date);
+  /* never add the two together: when both changed the pace, take the gentler */
+  const paceStep=ps&&own?Math.min(ps,own):(own||ps);
+  const avoid=[...new Set([...((plan&&plan.avoid)||[]),...blocked()])];
+  const m=settings().minutes,h=SHAPE[m],base=lengthen(emphasise(planDay(date),idx(date)),h.moves,date);
+  /* with sore joints, swaps must not bring in harder moves than the person's stage */
+  const cap=settings().sore.length?(base.focus==='Easy day'?1:PL.phases.find(p=>p.name===base.phase).level):null;
+  let d=adjust(base,{paceStep,avoid,maxLevel:(plan&&plan.maxLevel)||cap},X);
+  d=Object.assign({},d,{minutes:m,gap:h.gap||20,rounds:h.rounds,warmS:h.warmS,coolS:h.coolS,warm:d.warm.slice(0,h.warm),cool:d.cool.length>h.cool?d.cool.slice(0,h.cool-1).concat(d.cool[d.cool.length-1]):d.cool});
+  const k=+$('level').value;
+  if(k){const i=Math.max(0,Math.min(PACE.length-1,PACE.indexOf(d.work)+k));d=Object.assign({},d,{work:PACE[i],rest:30-PACE[i]});}
+  return breaks(d);
+}
+/* the person's own breaks: the work per move stays as planned, and shorter breaks fit more sets into the same minutes.
+   Warm-up and cool-down slots keep their length (the break comes out of them, leaving at least 20 s of work). */
+function breaks(d){
+  const {rb,sb}=settings(),rest=rb||d.rest,between=sb||d.rest+d.gap,cb=rb||10;
+  let rounds=d.rounds;
+  if(rb||sb){const n=d.circuit.length,T=d.rounds*n*30+(d.rounds-1)*d.gap;
+    rounds=Math.max(2,Math.round((T-rest+between)/(n*d.work+(n-1)*rest+between)));}
+  return Object.assign({},d,{rounds,rest,gap:between-rest,cb,warmS:Math.max(d.warmS,cb+20),coolS:Math.max(d.coolS,cb+20),planRest:d.rest,planBetween:d.rest+d.gap});
+}
+const thumb=id=>{const f=el('span',null,'thumb');f.innerHTML=draw(E[id],1);f.setAttribute('aria-hidden','true');return f};
+const cue=id=>X[id].how.split('. ')[0].replace(/\.$/,'')+'.';
+/* sets ticked per day: w = warm-up, c = circuit (4 sets), d = cool-down */
+const sets=d=>store.get('core-sets-'+d)||{};
+const need=(p,date)=>p==='c'?session(date||sel).rounds:1;
+const total=date=>{const d=session(date);return d.warm.length+d.circuit.length*d.rounds+d.cool.length};
+const count=(d,p)=>{const x=sets(d),r=session(d).rounds;return Object.keys(x).filter(k=>!p||k[0]===p).reduce((t,k)=>t+Math.min(x[k],k[0]==='c'?r:1),0)};
+function setSets(date,key,n){
+  const x=sets(date);x[key]=n;store.set('core-sets-'+date,x);
+  const d_=session(date),all=count(date,'c')>=d_.rounds*d_.circuit.length, list=done().filter(d=>d!==date);
+  store.set('core-done',all?list.concat(date):list);
+  refreshSets();
+}
+let marks=[];
+function refreshSets(){
+  const x=sets(sel);
+  marks.forEach(m=>{const n=x[m.key]||0;m.boxes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i<n)));
+    m.go.textContent=n>=m.boxes.length?L('Again','Otra vez'):(m.boxes.length>1?L('Time set ','Cronometrar serie ')+(n+1):L('Time it','Cronometrar'));
+    if(m.dots){m.dots.textContent='';for(let i=0;i<m.boxes.length;i++)m.dots.appendChild(el('i',null,i<n?'on':''));m.dots.setAttribute('aria-label',Math.min(n,m.boxes.length)+L(' of ',' de ')+m.boxes.length+L(' sets done',' series hechas'))}});
+  $('tally').textContent=L('Sets done: ','Series hechas: ')+count(sel)+L(' of ',' de ')+total(sel)+(done().includes(sel)?L('. Circuit complete.','. Circuito completo.'):'');
+  drawStrip('strip-day');drawAreas('dareas');
+}
+function row(id,n,p){
+  const box=el('div',null,'movebox'),key=p+(n-1),bar=el('div',null,'sets'),boxes=[];
+  const c=card(id,n);box.appendChild(c);
+  for(let i=1;i<=need(p);i++){const b=el('button',need(p)>1?String(i):L('Done','Hecho'));b.type='button';
+    b.setAttribute('aria-label',X[id].name+L(', set '+i+' done',', serie '+i+' hecha'));b.onclick=()=>setSets(sel,key,(sets(sel)[key]||0)===i?i-1:i);bar.appendChild(b);boxes.push(b)}
+  const go=el('button',L('Time it','Cronometrar'),'go');go.type='button';go.onclick=()=>solo(id,p,n-1);bar.appendChild(go);
+  box.appendChild(bar);marks.push({key,boxes,go});
+  box.showCard=()=>{box.hidden=false;c.open=true;c.fill()};
+  box.hidden=true;return box;
+}
+/* which steps are open and which move is showing, so a redraw does not close them */
+const openSteps={w:false,c:true,d:false};let shown='';
+function stepBlock(num_,title,sub,note,ids,p){
+  const s=el('details',null,'step'),h=el('summary',null,'chev');s.open=openSteps[p];s.ontoggle=()=>{openSteps[p]=s.open};
+  h.appendChild(el('span',String(num_),'num'));h.appendChild(el('b',title));h.appendChild(el('span',sub,'st'));s.appendChild(h);
+  s.appendChild(el('p',note,'small'));
+  const grid=el('div',null,'tiles'),detail=el('div'),tiles=[];s.appendChild(grid);s.appendChild(detail);
+  ids.forEach((id,i)=>{
+    const key=p+i,t=el('button',null,'tile'),dots=el('span',null,'dots');t.type='button';t.setAttribute('aria-expanded','false');
+    t.appendChild(thumb(id));t.appendChild(el('span',X[id].name));t.appendChild(dots);grid.appendChild(t);
+    const box=row(id,i+1,p);marks[marks.length-1].dots=dots;detail.appendChild(box);tiles.push([t,box]);
+    const open=()=>{tiles.forEach(([b,x])=>{b.setAttribute('aria-expanded','false');x.hidden=true});t.setAttribute('aria-expanded','true');box.showCard()};
+    t.onclick=()=>{if(t.getAttribute('aria-expanded')==='true'){t.setAttribute('aria-expanded','false');box.hidden=true;shown='';return}shown=sel+key;open();if(box.scrollIntoView)box.scrollIntoView({block:'nearest'})};
+    if(shown===sel+key)open();
+  });
+  return s;
+}
+const ICON=p=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const CHECK=ICON('<path d="m5 12.5 4.5 4.5L19 7.5"/>');
+const weekOf=date=>block(idx(date));
+function drawStrip(box_){
+  const box=$(box_);box.textContent='';const got=done();
+  weekOf(sel).forEach(x=>{const b=el('button',null,got.includes(x.date)?'done':'');b.type='button';b.setAttribute('aria-pressed',String(x.date===sel));
+    b.setAttribute('aria-label',cap(nice(x.date,{weekday:'long',day:'numeric',month:'long'}))+(got.includes(x.date)?L(', done',', hecho'):''));
+    b.appendChild(el('span',cap(nice(x.date,{weekday:'short'}).replace('.',''))));const c=el('b',got.includes(x.date)?null:String(+x.date.slice(8)));if(got.includes(x.date))c.innerHTML=CHECK;b.appendChild(c);
+    b.onclick=()=>{sel=x.date;if(tab==='day')drawDay();else show('day')};box.appendChild(b)});
+}
+/* every body area the week trains, and whether that day is done */
+function drawAreas(box_){
+  const box=$(box_);box.textContent='';const got=done(),areas={};
+  weekOf(sel).forEach(x=>{const d=session(x.date);if(d.off||d.focus==='Easy day')return;areas[d.focus]=areas[d.focus]||got.includes(x.date)});
+  Object.keys(areas).forEach(f=>{const r=el('div',null,'area');r.appendChild(el('span',tr(f)));const s=el('span',areas[f]?null:L('Coming up','Pendiente'),areas[f]?'yes':'no');if(areas[f]){s.innerHTML=CHECK;s.appendChild(el('span',L('Done','Hecho')))}r.appendChild(s);box.appendChild(r)});
+}
+function hurt(id){
+  if(!hurtList().includes(id))store.set('core-avoid',hurtList().concat(id));
+  const r=ratings();if(r[sel]){r[sel].hurt=[...new Set((r[sel].hurt||[]).concat(id))];store.set('core-ratings',r)}
+  const h=store.get('core-hurt-'+sel)||[];if(!h.includes(id))store.set('core-hurt-'+sel,h.concat(id));
+}
+function rate(v){
+  const r=ratings();r[day||sel]={r:v,hurt:store.get('core-hurt-'+(day||sel))||[]};store.set('core-ratings',r);drawRate();
+}
+const WORDS={easy:'Too easy',right:'About right',hard:'Too hard'};
+function drawRate(){
+  [['rate-day',sel],['rate-end',day||sel]].forEach(([box,date])=>{const b=$(box);b.textContent='';
+    Object.keys(WORDS).forEach(v=>{const x=el('button',tr(WORDS[v]));x.type='button';x.setAttribute('aria-pressed',String((ratings()[date]||{}).r===v));
+      x.onclick=()=>{day=date;rate(v);$('note').textContent=v==='hard'?L('The pace eases from tomorrow.','El ritmo baja a partir de mañana.'):v==='easy'?L('Two easy days in a row, with nothing hurting, raise the pace (after your first month).','Dos días fáciles seguidos, sin dolor, suben el ritmo (después del primer mes).'):L('Pace stays as planned.','El ritmo sigue según el plan.')};b.appendChild(x)})});
+}
+function drawAvoided(){
+  const box=$('avoided'),list=hurtList();box.textContent='';box.hidden=!list.length;if(!list.length)return;
+  box.appendChild(el('b',L('Swapped out because they hurt','Cambiados porque duelen')));
+  list.forEach(id=>{const row_=el('div',null,'row'),back=el('button',L('Put back','Volver a incluir'));back.type='button';
+    back.onclick=()=>{store.set('core-avoid',hurtList().filter(x=>x!==id));drawDay()};
+    row_.appendChild(el('span',X[id].name));row_.appendChild(back);box.appendChild(row_)});
+}
+function noteText(){
+  const r=ratings()[sel],h=store.get('core-hurt-'+sel)||[];
+  const no=L('none','nada');
+  return L('Workout ','Entrenamiento ')+nice(sel,{weekday:'short',day:'numeric',month:'short'})+' ('+nm(person())+'): '+(r?tr(WORDS[r.r]).toLowerCase():L('not rated','sin calificar'))+
+    L('. Sets ','. Series ')+count(sel)+L(' of ',' de ')+total(sel)+L('. Hurt: ','. Dolió: ')+(h.length?h.map(i=>X[i].name+' ['+i+']').join(', '):L('nothing','nada'))+
+    L('. Settings: ','. Ajustes: ')+settings().minutes+' min, '+(settings().rb||settings().sb?L('breaks ','descansos ')+(settings().rb||'plan')+'/'+(settings().sb||'plan')+' s, ':'')+settings().days.map(d=>es?tr(d):d.slice(0,3)).join(' ')+L(', goals ',', objetivos ')+(settings().goals.map(g=>es?tr(GOALS[g]).toLowerCase():g).join('/')||no)+L(', areas ',', zonas ')+(settings().areas.map(a=>es?tr(AREAS[a]).toLowerCase():a).join('/')||no)+L(', start ',', inicio ')+settings().start+', '+L(settings().level,{beginner:'principiante',intermediate:'intermedio',advanced:'avanzado'}[settings().level])+(settings().mix?', mix '+settings().mix:'')+(settings().past.length?L(', earlier plans ',', planes anteriores ')+JSON.stringify(settings().past):'')+L(', sore ',', delicadas ')+(settings().sore.map(k=>es?tr(SORE[k][0]).toLowerCase():k).join('/')||no)+L('. The app now has pace step ','. La app tiene ahora el paso de ritmo ')+stepFor(shift(sel,1))+L(' and swaps out: ',' y cambia: ')+(hurtList().join(', ')||no)+'.';
+}
+function card(id,n){
+  const m=X[id],c=el('details',null,'move'),h=el('summary',null,'chev');
+  h.appendChild(thumb(id));h.appendChild(el('span',n+'. '+m.name));c.appendChild(h);
+  const body=el('div',null,'body');c.appendChild(body);
+  const fill=()=>{if(body.children.length)return;const p=el('div',null,'pair');
+    [0,1].forEach(u=>{const f=el('figure');f.innerHTML=draw(E[id],u);f.appendChild(el('figcaption',u?(m.hold?L('Hold','Mantén'):L('Move','Movimiento')):L('Start','Inicio')));p.appendChild(f)});
+    body.appendChild(p);const ol=el('ol',null,'how');m.steps.forEach(t=>ol.appendChild(el('li',t)));body.appendChild(ol);
+    body.appendChild(el('p',L('Easier: ','Más fácil: ')+m.easy,'small'));body.appendChild(el('p',L('Harder: ','Más difícil: ')+m.hard,'small'));
+    const x=el('button',L('This hurts: swap it','Me duele: cambiarlo'),'hurt');x.type='button';x.onclick=()=>{hurt(id);shown='';drawDay();$('note').textContent=m.name+L(' is swapped out. Stop for sharp pain or swelling, and see a doctor or physiotherapist if it lasts to the next day.',': ejercicio cambiado. Para si hay dolor agudo o hinchazón, y consulta a un médico o fisioterapeuta si dura hasta el día siguiente.')};body.appendChild(x)};
+  c.fill=fill;c.ontoggle=()=>{if(c.open)fill()};
+  return c;
+}
+const done=()=>store.get('core-done')||[];
+const mins=sec=>String(Math.round(sec/6)/10).replace('.',L('.',','))+' min';
+function drawOpts(){
+  const st=settings(),o=$('level').options[$('level').selectedIndex];
+  $('optsum').textContent=[o?o.textContent:'',st.rb||st.sb?L('own breaks','descansos propios'):L('plan breaks','descansos del plan'),$('sound').checked?L('sound on','con sonido'):L('sound off','sin sonido')].join(' · ');
+}
+function drawDay(){
+  const d=session(sel);$('date').value=sel;
+  $('focus').textContent=d.off?L('Rest day','Día de descanso'):tr(d.focus);$('start').textContent=d.off?L('Train anyway','Entrenar de todos modos'):L('Start workout','Empezar entrenamiento');
+  const st=settings();header();
+  $('meta').textContent=cap(nice(sel,{weekday:'long',day:'numeric',month:'long'}))+' · '+L('Week ','Semana ')+d.week+', '+tr(d.phase)+' · '+(d.off?L('Not one of your training days','Hoy no es uno de tus días de entrenamiento'):d.minutes+' min · '+d.rounds+L(' rounds',' vueltas'))+(done().includes(sel)?L(' · Done',' · Hecho'):'')+(((sel>today&&today<firstDay())||sel<firstDay())?L('. Your plan starts ','. Tu plan empieza el ')+nice(firstDay(),{weekday:'long',day:'numeric',month:'long'}):'');
+  drawBreaks(d);drawOpts();const list=$('list');list.textContent='';marks=[];day='';drawRate();drawAvoided();$('note').textContent='';
+  const moves=n=>n+L(' moves',' ejercicios');
+  list.appendChild(stepBlock(1,L('Warm-up','Calentamiento'),moves(d.warm.length)+' · '+mins(d.warm.length*d.warmS),(d.warmS-d.cb)+L(' s work, ',' s de trabajo, ')+d.cb+L(' s break',' s de descanso'),d.warm,'w'));
+  list.appendChild(stepBlock(2,L('Circuit','Circuito'),moves(d.circuit.length)+' × '+d.rounds,d.work+L(' s work, ',' s de trabajo, ')+d.rest+L(' s break, ',' s de descanso, ')+(d.rest+d.gap)+L(' s between sets',' s entre series'),d.circuit,'c'));
+  list.appendChild(stepBlock(3,L('Cool-down','Vuelta a la calma'),moves(d.cool.length)+' · '+mins(d.cool.length*d.coolS),(d.coolS-d.cb)+L(' s work, ',' s de trabajo, ')+d.cb+L(' s break',' s de descanso'),d.cool,'d'));
+  refreshSets();
+}
+function drawWeek(){
+  const w=weekOf(sel);
+  $('wtitle').textContent=nice(w[0].date,{day:'numeric',month:'short'})+L(' to ',' al ')+nice(w[w.length-1].date,{day:'numeric',month:'short'});
+  const first=session(w[0].date);$('wnote').textContent=L('Week ','Semana ')+first.week+', '+tr(first.phase)+(w.length<7?L('. A short first week, Friday to Sunday.','. Primera semana corta, de viernes a domingo.'):L('. Monday to Sunday.','. De lunes a domingo.'));
+  drawStrip('strip-week');drawAreas('wareas');
+  const n=w.filter(x=>done().includes(x.date)).length,of=w.filter(x=>settings().days.includes(x.weekday)).length,part=Math.min(1,n/(of||1))*251.3;
+  $('wring').innerHTML='<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--line)" stroke-width="12"/>'+(n?'<circle cx="48" cy="48" r="40" fill="none" stroke="var(--calm)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+part+' 251.3" transform="rotate(-90 48 48)"/>':'')+'</svg>';
+  const text=el('div');text.appendChild(el('h2',n+L(' of ',' de ')+of+L(' days',' días')));text.appendChild(el('p',L('Training days done this week.','Días de entrenamiento hechos esta semana.'),'small'));$('wring').appendChild(text);
+  const box=$('days');box.textContent='';
+  w.forEach(x=>{const d=session(x.date),b=el('button',null,'day');b.type='button';b.appendChild(el('b',cap(nice(x.date,{weekday:'long',day:'numeric'}))+': '+(d.off?L('Rest','Descanso'):tr(d.focus))));if(done().includes(x.date))b.appendChild(el('span',L('Done','Hecho'),'tag'));
+    b.onclick=()=>{sel=x.date;show('day')};box.appendChild(b)});
+}
+function show(t){
+  tab=t;['day','week','weight','set'].forEach(n=>{$('v-'+n).hidden=n!==t;$('t-'+n).setAttribute('aria-pressed',n===t)});
+  if(t==='day')drawDay(); if(t==='week')drawWeek(); if(t==='weight')drawWeights(); if(t==='set')drawSettings(); window.scrollTo(0,0);
+}
+['day','week','weight','set'].forEach(n=>$('t-'+n).onclick=()=>show(n));
+$('prev').onclick=()=>{sel=clamp(shift(sel,-1));drawDay()};
+$('next').onclick=()=>{sel=clamp(shift(sel,1));drawDay()};
+$('date').onchange=e=>{if(e.target.value){sel=clamp(e.target.value);drawDay()}};
+$('level').onchange=drawDay;
+$('me').onclick=()=>{show('set');$('g-people').open=true};
+['rb','sb'].forEach(k=>$(k).onchange=()=>{setSetting(k,+$(k).value);drawDay()});
+function drawBreaks(d){
+  const st=settings();
+  [['rb',d.planRest],['sb',d.planBetween]].forEach(([id,plan])=>{const sel_=$(id);sel_.textContent='';
+    [0,5,6,7,8,9,10,11,12,13,14,15].forEach(v=>{const o=el('option',v?v+L(' seconds',' segundos'):L('Plan (','Del plan (')+plan+' s)');o.value=String(v);sel_.appendChild(o)});
+    sel_.value=String(st[id])});
+  $('bnote').textContent=L('Shorter breaks mean more cardio. The number of rounds changes so the day still takes about ','Con descansos más cortos hay más trabajo cardiovascular. Las vueltas cambian para que el día siga durando unos ')+d.minutes+L(' minutes.',' minutos.')+(st.minutes>30&&st.sb?L(' Your break between sets replaces the 1-minute water break.',' Tu descanso entre series reemplaza el minuto para tomar agua.'):'');
+}
+$('copy').onclick=()=>{const t=noteText();const show_=()=>$('note').textContent=t;
+  try{navigator.clipboard.writeText(t).then(()=>$('note').textContent=L('Copied. You can paste it wherever you keep notes.','Copiado. Puedes pegarlo donde guardes tus notas.'),show_)}catch(e){show_()}};
+['sound','voice'].forEach(k=>{if(store.get('core-'+k)===false)$(k).checked=false;$(k).onchange=()=>{store.set('core-'+k,$(k).checked);drawOpts()}});
+
+/* ---------- timer ---------- */
+let segs=[],at=0,left=0,end=0,paused=false,tick=null,raf=null,ac=null,lock=null,lastSec=null;
+function build(d){
+  const s=[];const add=(kind,id,dur,step,key,set)=>s.push({kind,id,dur,step,key,set});
+  d.warm.forEach((id,i)=>{add('rest',id,d.cb,L('Warm-up ','Calentamiento ')+(i+1)+L(' of ',' de ')+d.warm.length,'w'+i,1);add('work',id,d.warmS-d.cb,L('Warm-up ','Calentamiento ')+(i+1)+L(' of ',' de ')+d.warm.length,'w'+i,1)});
+  for(let r=1;r<=d.rounds;r++){
+    d.circuit.forEach((id,i)=>{const st=L('Set ','Serie ')+r+L(' of ',' de ')+d.rounds+L(', move ',', ejercicio ')+(i+1)+L(' of ',' de ')+d.circuit.length;add('rest',id,d.rest+(r>1&&i===0?d.gap:0),st,'c'+i,r);if(r>1&&i===0)s[s.length-1].between=true;add('work',id,d.work,st,'c'+i,r)});
+  }
+  d.cool.forEach((id,i)=>{add('rest',id,d.cb,L('Cool-down ','Vuelta a la calma ')+(i+1)+L(' of ',' de ')+d.cool.length,'d'+i,1);add('work',id,d.coolS-d.cb,L('Cool-down ','Vuelta a la calma ')+(i+1)+L(' of ',' de ')+d.cool.length,'d'+i,1)});
+  return s;
+}
+function say2(t){if(!$('voice').checked)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L('en-GB','es-US');if(es){const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^es[-_](US|CO|MX|419)/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v){u.voice=v;u.lang=v.lang}}speechSynthesis.speak(u)}catch(e){}}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let day='';
+function grid(){
+  const s=segs[at],g=$('pgrid');g.textContent='';if(one)return;
+  const x=sets(day),p=s.key[0],rows=need(p,day);
+  const off=p==='c'?s.key.slice(1)-s.key.slice(1)%6:0; /* long circuits show the current six moves */
+  for(let r=1;r<=rows;r++)for(let i=off;i<off+6;i++){const c=el('i',null,(x[p+i]||0)>=r?'on':'');if(p+i===s.key&&r===s.set)c.className+=' now';g.appendChild(c)}
+}
+let one=false;
+const tickSet=s=>{if((sets(day)[s.key]||0)<s.set)setSets(day,s.key,s.set)};
+function beep(f,len){if(!ac||!$('sound').checked)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+len)}catch(e){}}
+let swapped=false;
+function swapNow(){
+  if(!tick)return;swapped=true;const cur=segs[at],old=cur.id;hurt(old);
+  const d=session(day),p=cur.key[0],n=+cur.key.slice(1),nid=(p==='w'?d.warm:p==='c'?d.circuit:d.cool)[n];
+  if(!nid||nid===old){$('phow').textContent=L('No gentler move to swap in. Skip this one.','No hay un ejercicio más suave para cambiarlo. Sáltalo.');return}
+  segs.forEach(s=>{if(s.id===old)s.id=nid});
+  let i=at;if(segs[i].kind==='work'&&i>0&&segs[i-1].key===segs[i].key)i--;
+  load(i);$('pfig').innerHTML=draw(E[nid],0);
+}
+function load(i){
+  at=i;const s=segs[i],m=X[s.id];left=s.dur*1000;end=Date.now()+left;lastSec=null;
+  $('player').className=s.kind;
+  const first=i===0;$('pphase').textContent=s.kind==='work'?L('Go','¡Ya!'):first?L('Get ready','Prepárate'):s.between?L('Rest between sets','Descanso entre series'):L('Rest','Descanso');
+  $('pstep').textContent=s.step;$('pname').textContent=s.kind==='rest'?L('Next: ','Sigue: ')+m.name:m.name;$('phow').textContent=cue(s.id);
+  if(s.kind==='rest'){say2((first?L('Next, ','Sigue: '):L('Rest. Next, ','Descanso. Sigue: '))+m.name);buzz(150)}else{buzz([200,80,200])}
+  const nx=segs.slice(i+1).find(x=>x.kind==='work');
+  const pn=$('pnext');pn.textContent='';
+  const after=segs.slice(i+(s.kind==='rest'?2:1)).find(x=>x.kind==='work');
+  if(after){pn.appendChild(thumb(after.id));pn.appendChild(el('span',L('After this: ','Después: ')+X[after.id].name))}else pn.textContent=L('Last one','Es el último');
+  grid();paint();
+}
+function paint(){
+  const rest=segs.slice(at+1).reduce((t,x)=>t+x.dur,0)+left/1000;
+  $('pclock').textContent=Math.ceil(left/1000);$('pleft').textContent=Math.ceil(rest/60)+L(' min left',' min');$('pbar').setAttribute('aria-label',Math.ceil(rest/60)+L(' minutes left',' minutos restantes'));
+  ['w','c','d'].forEach((p,n)=>{let all=0,got=0;segs.forEach((s,i)=>{if(s.key[0]!==p)return;all+=s.dur;if(i<at)got+=s.dur;else if(i===at)got+=s.dur-left/1000});
+    const part=$('pbar').children[n];part.hidden=!all;part.querySelector('i').style.width=(all?100*got/all:0)+'%'});
+}
+function step(){
+  if(paused)return;left=end-Date.now();
+  if(left<=0){
+    if(segs[at].kind==='work')tickSet(segs[at]);
+    if(at+1>=segs.length){finish();return}
+    load(at+1);beep(segs[at].kind==='work'?880:440,.35);return;
+  }
+  const sec=Math.ceil(left/1000);if(sec<=3&&sec!==lastSec)beep(660,.12);lastSec=sec;paint();
+}
+function animate(t){
+  const s=segs[at],m=X[s.id];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches||m.hold;
+  const u=still||s.kind==='rest'?1:(1-Math.cos(t/1800*Math.PI))/2;
+  if(!paused)$('pfig').innerHTML=draw(E[s.id],u);
+  raf=requestAnimationFrame(animate);
+}
+function stopTimer(){clearInterval(tick);cancelAnimationFrame(raf);tick=null;if(lock){lock.release().catch(()=>{});lock=null}}
+let quitArm=0;
+const quitLabel=t=>{clearTimeout(quitArm);quitArm=0;$('pquit').textContent=t||L('End','Terminar')};
+function nextUp(date){for(let i=1;i<8;i++){const d=shift(date,i);if(d>LAST)break;const s=session(d);if(!s.off)return cap(nice(d,{weekday:'long'}))+', '+tr(s.focus)}return ''}
+function finish(){stopTimer();quitLabel(L('Close','Cerrar'));$('pgrid').textContent='';$('phurt').hidden=true;$('rate-end').hidden=one;drawRate();say2(one?L('Set done.','Serie hecha.'):L('Done. Well done.','Terminado. ¡Muy bien!'));buzz([300,100,300]);$('player').className='rest';$('pphase').textContent=L('Done','Terminado');
+  const spent=Math.round(segs.reduce((t,x)=>t+x.dur,0)/60),next=one?'':nextUp(day);
+  $('pstep').textContent=one?segs[0].step:spent+' min · '+count(day)+L(' of ',' de ')+total(day)+L(' sets done',' series hechas');$('pname').textContent=one?L('Set done','Serie hecha'):L('Well done','¡Muy bien!');$('phow').textContent=one?L('Press Close to go back.','Toca Cerrar para volver.'):L('Rate it below: too easy, about right or too hard.','Califícalo abajo: muy fácil, adecuado o muy difícil.');
+  $('pclock').textContent='';$('pleft').textContent='';$('pnext').textContent=next?L('Next: ','Sigue: ')+next:'';[...$('pbar').children].forEach(p=>p.querySelector('i').style.width='100%');$('pfig').textContent='';beep(880,.6)}
+function run(list){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}
+  stopTimer();quitLabel();day=sel;segs=list;paused=false;$('phurt').hidden=false;$('rate-end').hidden=true;$('ppause').textContent=L('Pause','Pausa');$('player').hidden=false;document.body.style.overflow='hidden';
+  load(0);$('pfig').innerHTML=draw(E[segs[0].id],0);tick=setInterval(step,200);raf=requestAnimationFrame(animate);
+}
+$('start').onclick=()=>{one=false;run(build(session(sel)))};
+/* one exercise, one set at a time */
+function solo(id,p,i){
+  const d=session(sel),have=sets(sel)[p+i]||0,set=have>=need(p)?need(p):have+1;
+  const dur=p==='c'?d.work:p==='w'?d.warmS-d.cb:d.coolS-d.cb, st=need(p)>1?L('Set ','Serie ')+set+L(' of ',' de ')+need(p):(p==='w'?L('Warm-up','Calentamiento'):L('Cool-down','Vuelta a la calma'));
+  one=true;run([{kind:'rest',id,dur:5,step:st,key:p+i,set},{kind:'work',id,dur,step:st,key:p+i,set}]);
+}
+$('ppause').onclick=()=>{if(!tick)return;paused=!paused;if(!paused)end=Date.now()+left;$('ppause').textContent=paused?L('Resume','Seguir'):L('Pause','Pausa')};
+const jump=i=>{if(!tick)return;load(i);if(paused){paused=false;$('ppause').textContent=L('Pause','Pausa')}$('pfig').innerHTML=draw(E[segs[i].id],0)};
+$('phurt').onclick=swapNow;
+$('pskip').onclick=()=>{let i=at+1;while(i<segs.length&&segs[i].kind!=='rest')i++;if(i<segs.length)jump(i)};
+$('pback').onclick=()=>{let i=at-1;while(i>0&&segs[i].kind!=='rest')i--;jump(Math.max(0,i))};
+$('pquit').onclick=()=>{
+  if(tick&&!quitArm){$('pquit').textContent=L('Tap again','Toca otra vez');quitArm=setTimeout(()=>quitLabel(),3000);return}
+  quitLabel();stopTimer();try{speechSynthesis.cancel()}catch(e){}$('player').hidden=true;document.body.style.overflow='';if(tab==='day'){if(swapped){swapped=false;drawDay()}else{refreshSets();drawRate()}}};
+if(document.addEventListener)document.addEventListener('keydown',e=>{if($('player').hidden!==false)return;const k={' ':'ppause',ArrowRight:'pskip',ArrowLeft:'pback',Escape:'pquit'}[e.key];if(k){e.preventDefault();$(k).onclick()}});
+
+/* ---------- day and night ---------- */
+const dusk=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+const theme=()=>{const v=store.get('core-theme');return v==='light'||v==='dark'?v:(dusk&&dusk.matches?'dark':'light')};
+function drawTheme(){
+  const t=theme();document.documentElement.setAttribute('data-theme',t);$('theme').setAttribute('aria-checked',String(t==='dark'));
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0e1116':'#eef3f4');
+}
+$('theme').onclick=()=>{store.set('core-theme',theme()==='dark'?'light':'dark');drawTheme()};
+if(dusk&&dusk.addEventListener)dusk.addEventListener('change',drawTheme);
+/* ---------- language ---------- */
+function header(){$('tagline').textContent=settings().minutes+L(' minutes a day, 2027. No jumping, no equipment.',' minutos al día, 2027. Sin saltos y sin equipo.')}
+function applyLang(){
+  if(!ES||!document.querySelectorAll)return;
+  es=pickLang()==='es';document.documentElement.lang=es?'es':'en';
+  Object.keys(X).forEach(i=>{Object.assign(X[i],es&&X[i].es?X[i].es:EN[i]);if(E[i])E[i].name=X[i].name});
+  document.querySelectorAll('[data-es]').forEach(n=>{if(n.coreEn==null)n.coreEn=n.innerHTML;n.innerHTML=es?n.getAttribute('data-es'):n.coreEn});
+  ['aria-label','placeholder','href'].forEach(a=>document.querySelectorAll('[data-es-'+a+']').forEach(n=>{const k='coreEn'+a;if(n[k]==null)n[k]=n.getAttribute(a);n.setAttribute(a,es?n.getAttribute('data-es-'+a):n[k])}));
+  drawTheme();if(!tick)quitLabel();
+  $('lang').hidden=false;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===(es?'es':'en'))));
+  header();
+}
+if(ES&&document.querySelectorAll)document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{
+  store.set('core-lang',b.getAttribute('data-lang'));applyLang();
+  ['note','pstatus','hmsg'].forEach(i=>$(i).textContent='');say(weights.length?'':L('No entries yet.','Todavía no hay registros.'));
+  drawPeople();show(tab);
+});
+
+/* ---------- people ---------- */
+function drawPeople(){
+  const sel_=$('who');sel_.textContent='';
+  people.forEach(p=>{const o=el('option',nm(p));o.value=p.id;sel_.appendChild(o)});sel_.value=who;
+  $('whoami').textContent=L('Training: ','Entrena: ')+nm(person());
+  const short=nm(person());$('me').textContent=short.length<=3?short:short.charAt(0).toUpperCase();
+}
+/* a PIN keeps out a casual look on a shared device; it is not encryption */
+const pinHash=(pin,salt)=>{let h=2166136261;const t=salt+':'+pin;for(let r=0;r<3000;r++)for(let i=0;i<t.length;i++){h^=t.charCodeAt(i)+r;h=Math.imul(h,16777619)}return (h>>>0).toString(16)};
+const unlocked=new Set();
+const locked=p=>!!p.pin&&!unlocked.has(p.id);
+function showLock(id){
+  const s=$('lock-who');s.textContent='';people.forEach(p=>{const o=el('option',nm(p));o.value=p.id;s.appendChild(o)});s.value=id;
+  $('lock-pin').value='';$('lock-msg').textContent='';$('lock-pin').hidden=!locked(people.find(p=>p.id===id));$('app').hidden=true;$('lock').hidden=false;
+}
+let wrong=0,waitUntil=0;
+$('lock-who').onchange=()=>{$('lock-pin').hidden=!locked(people.find(p=>p.id===$('lock-who').value));$('lock-msg').textContent=''};
+$('lock').onsubmit=ev=>{ev.preventDefault();const p=people.find(x=>x.id===$('lock-who').value);if(!p)return;
+  if(locked(p)){
+    if(Date.now()<waitUntil){$('lock-msg').textContent=L('Wait a moment, then try again.','Espera un momento e inténtalo de nuevo.');return}
+    if(pinHash($('lock-pin').value,p.pin.salt)!==p.pin.hash){$('lock-pin').value='';if(++wrong>=5){wrong=0;waitUntil=Date.now()+30000}$('lock-msg').textContent=waitUntil>Date.now()?L('Too many tries. Wait 30 seconds.','Demasiados intentos. Espera 30 segundos.'):L('That PIN is not right.','Ese PIN no es correcto.');return}
+    wrong=0;unlocked.add(p.id);
+  }
+  $('lock-pin').value='';$('lock').hidden=true;$('app').hidden=false;switchTo(p.id);
+};
+function drawPin(){
+  const has=!!person().pin;$('pin-off').hidden=!has;$('pin-set').textContent=has?L('Change PIN','Cambiar PIN'):L('Set PIN','Crear PIN');
+  $('pin-state').textContent=has?nm(person())+L(' is protected. If the PIN is forgotten, only clearing the app data gets past it, which erases records, so keep a backup.',': registros protegidos. Si se olvida el PIN, solo se puede entrar borrando los datos de la app, lo que elimina los registros; guarda una copia de seguridad.'):nm(person())+L(' has no PIN. Anyone using this device can switch to these records.',': sin PIN. Cualquiera que use este dispositivo puede abrir estos registros.');
+}
+$('pin-set').onclick=()=>{const v=$('pin-new').value;$('pin-new').value='';
+  if(!/^\d{4,8}$/.test(v)){$('pin-state').textContent=L('Use 4 to 8 digits.','Usa de 4 a 8 dígitos.');return}
+  const salt=rand();person().pin={salt,hash:pinHash(v,salt)};unlocked.add(who);raw.set('core-people',people);drawPin()};
+$('pin-off').onclick=()=>{delete person().pin;raw.set('core-people',people);drawPin()};
+let away=0;
+if(document.addEventListener)document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden')away=Date.now();
+  else if(away&&Date.now()-away>5*60000&&person().pin&&!tick){unlocked.clear();showLock(who)}});
+function switchTo(id){const to=people.find(p=>p.id===id);if(!to)return;
+  if(id!==who&&locked(to)){$('who').value=who;showLock(id);return}
+  if(id!==who){unlocked.delete(who);editing=false;$('hmsg').textContent=''}who=id;raw.set('core-who',who);applyLang();['sound','voice'].forEach(k=>$(k).checked=store.get('core-'+k)!==false);loadWeights();adj=who==='me'?planAdj:null;if(sel<firstDay())sel=firstDay();drawPeople();show(tab)}
+function addPerson(name,uid){const p={id:'p-'+rand(),uid:uid||rand()+rand(),name};people=people.concat(p);raw.set('core-people',people);if(today>FIRST&&today<=LAST)raw.set('core/'+p.id+'/settings',{start:today});return p}
+$('who').onchange=()=>switchTo($('who').value);
+$('addp').onclick=()=>{const n=$('pname-in').value.trim();if(!n){psay(L('Type a name first.','Primero escribe un nombre.'));return}$('pname-in').value='';switchTo(addPerson(n).id);psay(L('Added ','Se agregó a ')+n+'.');if(typeof openWizard==='function')openWizard()};
+$('rename').onclick=()=>{const n=$('pname-in').value.trim();if(!n){psay(L('Type a name first.','Primero escribe un nombre.'));return}$('pname-in').value='';person().name=n;raw.set('core-people',people);drawPeople();psay(L('Renamed.','Nombre cambiado.'))};
+
+/* ---------- settings ---------- */
+const psay=t=>$('pstatus').textContent=t;
+const levelName=l=>({beginner:L('Beginner','Principiante'),intermediate:L('Intermediate','Intermedio'),advanced:L('Advanced','Avanzado')})[l];
+function levelNote(){
+  $('lnote').textContent={beginner:L('Starts gently, with 15 seconds of work per move.','Empieza suave, con 15 segundos de trabajo por ejercicio.'),intermediate:L('Skips the first six weeks and starts with 20 seconds of work.','Salta las primeras seis semanas y empieza con 20 segundos de trabajo.'),advanced:L('Starts with stronger moves and 25 seconds of work, with 5 seconds to change.','Empieza con ejercicios más fuertes y 25 segundos de trabajo, con 5 segundos para cambiar.')}[$('ability').value];
+}
+function drawSettings(){
+  drawReminder();
+  const st=settings();$('minutes').value=String(st.minutes);
+  $('mnote').textContent=st.minutes>30?L('For advanced users: ','Para nivel avanzado: ')+SHAPE[st.minutes].moves+L(' moves, 5 rounds, with a 1-minute water break between rounds. Build up to it.',' ejercicios, 5 vueltas, con 1 minuto para tomar agua entre vueltas. Llega a esto poco a poco.'):st.minutes>20?L('7 rounds. Build up to this: longer sessions are harder on joints.','7 vueltas. Llega a esto poco a poco: las sesiones largas exigen más a las articulaciones.'):st.minutes+L(' minutes, warm-up and cool-down included.',' minutos, con calentamiento y vuelta a la calma.');
+  $('ability').value=st.level;if(!$('from-date').value)$('from-date').value=clamp(today);
+  $('pnow').textContent=L('Now: ','Ahora: ')+levelName(st.level)+L(' since week 1 began on ',', con la semana 1 desde el ')+nice(st.start,{day:'numeric',month:'long'})+(st.past.length?L('. Earlier days keep the plan they had.','. Los días anteriores conservan su plan.'):'.');
+  levelNote();
+  const sb=$('sorebox');sb.textContent='';
+  Object.keys(SORE).forEach(v=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=st.sore.includes(v);
+    c.onchange=()=>{const now_=settings().sore;setSetting('sore',c.checked?now_.concat(v):now_.filter(x=>x!==v));drawSettings()};
+    l.appendChild(c);l.appendChild(el('span',tr(SORE[v][0])));sb.appendChild(l)});
+  const box=$('daybox');box.textContent='';
+  WEEK.forEach(day_=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=st.days.includes(day_);
+    c.onchange=()=>{const now_=settings().days,next=c.checked?WEEK.filter(d=>d===day_||now_.includes(d)):now_.filter(d=>d!==day_);
+      if(!next.length){c.checked=true;$('dnote').textContent=L('Keep at least one training day.','Deja al menos un día de entrenamiento.');return}
+      setSetting('days',next);drawSettings()};
+    l.appendChild(c);l.appendChild(el('span',es?tr(day_):day_.slice(0,3)));box.appendChild(l)});
+  [['goalbox','goals',GOALS],['areabox','areas',AREAS]].forEach(([boxId,field,names])=>{
+    const b=$(boxId);b.textContent='';
+    Object.keys(names).forEach(v=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=st[field].includes(v);
+      c.onchange=()=>{const now_=settings()[field];setSetting(field,c.checked?now_.concat(v):now_.filter(x=>x!==v));drawSettings()};
+      l.appendChild(c);l.appendChild(el('span',tr(names[v])));b.appendChild(l)})});
+  $('anote').textContent=st.areas.length?L('Each circuit now carries more of: ','Cada circuito ahora trabaja más: ')+st.areas.map(a=>tr(AREAS[a]).toLowerCase()).join(', ')+L('. Leg work stays on leg days.','. El trabajo de piernas sigue en los días de piernas.'):L('The plan already covers weight loss, core and all-round strength. Tick an area to get more of it.','El plan ya cubre bajar de peso, abdomen y fuerza general. Marca una zona para trabajarla más.');
+  const n=st.days.length;
+  drawPin();
+  $('dnote').textContent=n+(n===1?L(' day',' día'):L(' days',' días'))+L(' a week. ',' por semana. ')+(n<3?L('All areas are touched, but three days or more builds strength better.','Se trabajan todas las zonas, pero con tres días o más se gana más fuerza.'):n<7?L('The week is rearranged so all body areas still get worked.','La semana se reorganiza para seguir trabajando todo el cuerpo.'):L('Sunday is an easy day.','El domingo es un día suave.'));
+}
+$('minutes').onchange=()=>{setSetting('minutes',+$('minutes').value);drawSettings()};
+$('ability').onchange=()=>{$('plmsg').textContent='';levelNote()};
+function applyPlan(restart){
+  const from=$('from-date').value,level=$('ability').value;
+  if(!(from>=FIRST&&from<=LAST)){$('plmsg').textContent=L('Pick a date in 2027.','Elige una fecha de 2027.');return}
+  if(!restart&&level===planFor(from,settings()).level){$('plmsg').textContent=L('That is already your level on that date.','Ese ya es tu nivel en esa fecha.');return}
+  changePlan(from,level,restart);drawSettings();
+  $('plmsg').textContent=(restart?L('New plan from ','Plan nuevo desde el '):levelName(level)+L(' from ',' desde el '))+nice(from,{weekday:'long',day:'numeric',month:'long'})+'.';
+}
+$('plan-change').onclick=()=>applyPlan(false);
+$('plan-new').onclick=()=>applyPlan(true);
+
+/* ---------- daily reminder: a repeating event in the person's own calendar, so no server is needed ---------- */
+const DAYCODE={Sunday:'SU',Monday:'MO',Tuesday:'TU',Wednesday:'WE',Thursday:'TH',Friday:'FR',Saturday:'SA'};
+/* times carry no zone on purpose: the reminder keeps the same clock time when you travel */
+function reminder(){
+  const st=settings(),names=Object.keys(DAYCODE),name=d=>names[new Date(d+'T12:00:00Z').getUTCDay()];
+  let day_=today>firstDay()?today:firstDay();for(let i=0;i<7&&!st.days.includes(name(day_));i++)day_=shift(day_,1);
+  const stamp=min=>{const t=new Date(day_+'T'+st.rt+':00Z');t.setUTCMinutes(t.getUTCMinutes()+min);return t.toISOString().slice(0,19).replace(/[-:]/g,'')};
+  return{from:stamp(0),to:stamp(st.minutes),rule:'FREQ=WEEKLY;BYDAY='+st.days.map(d=>DAYCODE[d]).join(',')+';UNTIL=20271231T235959',
+    title:L('May the Core: workout','May the Core: entrenamiento'),url:location.origin+location.pathname};
+}
+function googleLink(){
+  const r=reminder(),q={action:'TEMPLATE',text:r.title,dates:r.from+'/'+r.to,details:r.url,recur:'RRULE:'+r.rule};
+  try{q.ctz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+  return'https://calendar.google.com/calendar/render?'+Object.keys(q).filter(k=>q[k]).map(k=>k+'='+encodeURIComponent(q[k])).join('&');
+}
+function icsText(){
+  const r=reminder(),text=v=>v.replace(/[\\;,]/g,m=>'\\'+m);
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//May the Core//reminder//EN','BEGIN:VEVENT','UID:core-'+person().uid+'@may-the-core',
+    'DTSTAMP:'+new Date().toISOString().slice(0,19).replace(/[-:]/g,'')+'Z','DTSTART:'+r.from,'DTEND:'+r.to,'RRULE:'+r.rule,
+    'SUMMARY:'+text(r.title),'DESCRIPTION:'+text(r.url),'URL:'+r.url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+text(r.title),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+}
+function drawReminder(){
+  $('rtime').value=settings().rt;$('gcal').href=googleLink();
+  $('rnote').textContent=L('Save the event, then check that it repeats and has a notification. If you change the time or your training days, delete the old event in your calendar and add it again.','Guarda el evento y revisa que se repita y tenga notificación. Si cambias la hora o tus días de entrenamiento, borra el evento anterior en tu calendario y agrégalo de nuevo.');
+}
+$('rtime').onchange=()=>{if($('rtime').value){setSetting('rt',$('rtime').value.slice(0,5));drawReminder()}};
+$('ics').onclick=()=>{const u=URL.createObjectURL(new Blob([icsText()],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='may-the-core-reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+
+/* ---------- weight log ---------- */
+let weights=[], cloud=[], col=null, ready=false;
+const mine=()=>cloud.filter(e=>(e.p||'me')===who);
+function loadWeights(){weights=col?mine():(store.get('core-weights')||[])}
+const docId=date=>who==='me'?date:who+'_'+date;
+loadWeights();
+$('wdate').value=today;
+/* BMI = kg divided by height in metres, squared. Bands are the usual adult ones */
+const bmiOf=(kg,h)=>kg/Math.pow(h/100,2);
+const band=v=>{const x=Math.round(v*10)/10;return x<18.5?L('below the healthy range','por debajo del rango saludable'):x<25?L('healthy range','rango saludable'):x<30?L('overweight range','rango de sobrepeso'):L('obesity range','rango de obesidad')};
+let editing=false;
+/* true weight: 7-day exponential moving average, alpha = 2/(7+1). After a gap of n days the new weigh-in counts 1-(1-alpha)^n */
+const trueWeights=w=>{const out=[];let t=null,last=null;for(const e of w){const day=Date.parse(e.date)/864e5;t=t===null?e.kg:t+(1-Math.pow(.75,day-last))*(e.kg-t);last=day;out.push(t)}return out};
+function drawHeight(){
+  const h=settings().height,ask=!h||editing;
+  $('hform').hidden=!ask;$('hshow').hidden=ask;
+  if(h)$('htext').textContent=L('Height: ','Estatura: ')+h+' cm';
+}
+$('hedit').onclick=()=>{editing=true;$('height-in').value=String(settings().height||'');$('hmsg').textContent='';drawHeight()};
+$('hform').onsubmit=ev=>{ev.preventDefault();
+  let v=parseFloat(String($('height-in').value).replace(',','.'));
+  if(v>=1&&v<=2.3)v*=100; /* typed in metres */
+  v=Math.round(v);
+  if(!(v>=100&&v<=230)){$('hmsg').textContent=L('Enter your height in centimetres, between 100 and 230.','Escribe tu estatura en centímetros, entre 100 y 230.');return}
+  editing=false;$('height-in').value='';$('hmsg').textContent='';setSetting('height',v);drawWeights()};
+function drawWeights(){
+  const w=weights.slice().sort((a,b)=>a.date<b.date?-1:1),t=$('entries'),h=settings().height;t.textContent='';drawHeight();
+  $('status').textContent=w.length?'':L('No entries yet.','Todavía no hay registros.');
+  w.slice().reverse().forEach(e=>{const r=t.insertRow();r.insertCell().textContent=nice(e.date,{day:'numeric',month:'short',year:'numeric'});r.insertCell().textContent=num(e.kg)+' kg';if(h)r.insertCell().textContent=L('BMI ','IMC ')+num(bmiOf(e.kg,h));
+    const b=el('button',L('Remove','Borrar'));let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent=L('Tap again','Toca otra vez');return}remove(e.date)};r.insertCell().appendChild(b)});
+  $('trend').hidden=false;$('true').hidden=$('truenote').hidden=false;
+  $('truenote').textContent=L('How it is worked out: a 7-day moving average (EMA). It starts at your first weigh-in, and each new one pulls it part of the way: 25% after one day, about 87% after a week. So daily swings from water and food barely move it.','Cómo se calcula: es un promedio móvil de 7 días (EMA). Empieza en tu primer pesaje y cada nuevo pesaje lo acerca en parte: 25% si pasó un día, cerca del 87% si pasó una semana. Así los cambios diarios por agua y comida casi no lo mueven.');
+  if(!w.length){$('true').textContent=L('True weight: after your first weigh-in','Peso real: tras tu primer pesaje');$('summary').textContent=$('chart').innerHTML='';$('bmi').hidden=true;return}
+  const a=w[0],z=w[w.length-1],ms=d=>Date.parse(d)/864e5,sg=n=>(n>0?'+':'')+num(n);
+  let text=L('Latest ','Último: ')+num(z.kg)+' kg.';
+  if(w.length>1){text+=' '+sg(z.kg-a.kg)+L(' kg since ',' kg desde el ')+nice(a.date,{day:'numeric',month:'short'})+'.';
+    const r=w.filter(e=>ms(z.date)-ms(e.date)<=49),xm=r.reduce((s,e)=>s+ms(e.date),0)/r.length,ym=r.reduce((s,e)=>s+e.kg,0)/r.length;
+    const den=r.reduce((s,e)=>s+(ms(e.date)-xm)**2,0);
+    if(ms(z.date)-ms(r[0].date)>=13&&den){const per=7*r.reduce((s,e)=>s+(ms(e.date)-xm)*(e.kg-ym),0)/den;text+=L(' Recent trend: ',' Tendencia reciente: ')+sg(per)+L(' kg a week.',' kg por semana.')}
+  }
+  $('summary').textContent=text;
+  const avg=trueWeights(w);
+  $('true').textContent=L('True weight ','Peso real ')+num(avg[avg.length-1])+' kg';
+  $('bmi').hidden=false;
+  if(h){const v=bmiOf(z.kg,h);$('bmi').textContent=L('BMI ','IMC ')+num(v)+': '+band(v)+'. '+L('Healthy for adults is 18.5 to 24.9, which at your height is about ','En adultos, lo saludable es de 18,5 a 24,9; con tu estatura son unos ')+num(18.5*h*h/1e4)+L(' to ',' a ')+num(24.9*h*h/1e4)+L(' kg. BMI is a rough guide: it does not tell muscle from fat.',' kg. El IMC es solo una guía: no distingue músculo de grasa.')}
+  else $('bmi').textContent=L('Enter your height above to see your BMI and its line on the chart.','Escribe tu estatura arriba para ver tu IMC y su línea en la gráfica.');
+  drawChart(w,avg,h);
+}
+/* weigh-ins as dots and the true weight line on top; BMI (from the true weight) in its own strip below, so the two lines do not cover each other */
+function drawChart(w,avg,h){
+  const a=w[0],z=w[w.length-1],ms=d=>Date.parse(d)/864e5,x0=ms(a.date),span=Math.max(7,ms(z.date)-x0),n=w.length;
+  const lo=Math.min(...w.map(e=>e.kg))-1,hi=Math.max(...w.map(e=>e.kg))+1;
+  const X_=d=>36+(ms(d)-x0)/span*270,Y_=k=>26+(hi-k)/(hi-lo)*104,high=h?226:160;
+  const grid=(y,v)=>'<line x1="36" x2="312" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="0" y="'+(y+4)+'">'+num(v)+'</text>';
+  const line=(ys,color,extra)=>'<polyline fill="none" stroke="'+color+'" stroke-width="2.5"'+extra+' points="'+w.map((e,i)=>X_(e.date)+','+ys[i]).join(' ')+'"/><circle cx="'+X_(z.date)+'" cy="'+ys[n-1]+'" r="3.5" fill="'+color+'"/>';
+  const dash=' stroke-dasharray="6 4"';
+  let s='<svg viewBox="0 0 320 '+high+'" role="img" aria-label="'+(h?L('Weight, true weight and BMI over time','Peso, peso real e IMC en el tiempo'):L('Weight and true weight over time','Peso y peso real en el tiempo'))+'">';
+  s+='<circle cx="40" cy="8" r="3" fill="var(--muted)"/><text x="47" y="12">'+L('Weigh-ins','Pesajes')+'</text><line x1="112" x2="130" y1="8" y2="8" stroke="var(--calm)" stroke-width="2.5"/><text x="135" y="12">'+L('True weight (kg)','Peso real (kg)')+'</text>';
+  if(h)s+='<line x1="232" x2="250" y1="8" y2="8" stroke="var(--accent)" stroke-width="2.5"'+dash+'/><text x="255" y="12">'+L('BMI','IMC')+'</text>';
+  [...new Set([lo+1,(lo+hi)/2,hi-1])].forEach(k=>s+=grid(Y_(k),k));
+  w.forEach(e=>s+='<circle cx="'+X_(e.date)+'" cy="'+Y_(e.kg)+'" r="'+(n>40?2:3)+'" fill="var(--muted)"/>');
+  s+=line(avg.map(Y_),'var(--calm)','');
+  if(h){const v=avg.map(k=>bmiOf(k,h)),min=Math.min(...v),max=Math.max(...v),B_=x=>max-min<.05?173:156+(max-x)/(max-min)*34;
+    (max-min<.05?[v[n-1]]:[max,min]).forEach(x=>s+=grid(B_(x),x));s+=line(v.map(B_),'var(--accent)',dash)}
+  s+='<text x="36" y="'+(high-6)+'">'+nice(a.date,{day:'numeric',month:'short'})+'</text>';
+  if(X_(z.date)>=150)s+='<text x="'+X_(z.date)+'" y="'+(high-6)+'" text-anchor="end">'+nice(z.date,{day:'numeric',month:'short'})+'</text>';
+  $('chart').innerHTML=s+'</svg>';
+}
+const say=t=>$('status').textContent=t;
+async function remove(date){
+  if(col){try{await col.doc(docId(date)).delete();say(L('Removed.','Borrado.'))}catch(e){say(L('Could not remove that. Try again.','No se pudo borrar. Inténtalo de nuevo.'))}}
+  else{weights=weights.filter(e=>e.date!==date);store.set('core-weights',weights);drawWeights();say(L('Removed.','Borrado.'))}
+}
+$('form').onsubmit=async ev=>{
+  ev.preventDefault();const date=$('wdate').value,kg=parseFloat($('kg').value);
+  if(!date||!(kg>=30&&kg<=350)){say(L('Enter a date and a weight between 30 and 350 kg.','Escribe una fecha y un peso entre 30 y 350 kg.'));return}
+  if(!ready){say(L('Still loading. Try again in a moment.','Todavía está cargando. Inténtalo en un momento.'));return}
+  if(col){say('Saving...');try{await col.doc(docId(date)).set({date,kg,p:who,uid:person().uid});$('kg').value='';say('Saved.')}catch(e){say('This did not save. Check your connection and try again.')}}
+  else{weights=weights.filter(e=>e.date!==date).concat({date,kg});store.set('core-weights',weights);$('kg').value='';drawWeights();say(L('Saved on this device.','Guardado en este dispositivo.'))}
+};
+function local(){if(ready)return;ready=true;say(weights.length?'These entries are kept on this phone only.':'Entries will be kept on this phone only.')}
+ready=true;
+say(weights.length?'':L('No entries yet. They are kept on this device only.','Todavía no hay registros. Se guardan solo en este dispositivo.'));
+// backup holds everything for one person, so it can move to another device or be shared
+const dates=()=>PL.days.map(d=>d.date);
+$('backup').onclick=()=>{const p=person(),days={};dates().forEach(d=>{const x=store.get('core-sets-'+d);if(x)days[d]=x});
+  const data={app:'core',version:1,person:{uid:p.uid,name:p.name},weights:store.get('core-weights')||[],done:done(),sets:days,avoid:hurtList(),ratings:ratings(),settings:settings()};
+  const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='core-backup-'+p.name.replace(/[^A-Za-z0-9]+/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const okDate=d=>/^\d{4}-\d\d-\d\d$/.test(d);
+$('restore').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const got=JSON.parse(await f.text());if(got.app!=='core'||!got.person||typeof got.person.name!=='string')throw new Error('no');
+    const name=got.person.name.slice(0,30);
+    let p=people.find(x=>x.uid===got.person.uid)||people.find(x=>x.name.toLowerCase()===name.toLowerCase())||addPerson(name,String(got.person.uid||''));
+    if(p.id!==who&&locked(p)){psay(L('Open '+nm(p)+' with their PIN first, then restore.','Primero abre a '+nm(p)+' con su PIN y luego restaura.'));e.target.value='';return}
+    switchTo(p.id);
+    const good=(got.weights||[]).filter(x=>x&&typeof x.kg==='number'&&okDate(x.date)).map(x=>({date:x.date,kg:x.kg}));
+    weights=[...new Map(weights.concat(good).map(x=>[x.date,x])).values()];store.set('core-weights',weights);
+    store.set('core-done',[...new Set(done().concat((got.done||[]).filter(okDate)))]);
+    Object.entries(got.sets||{}).forEach(([d,x])=>{if(!okDate(d))return;const cur=sets(d);Object.entries(x).forEach(([k,n])=>{if(/^[wcd](\d|1[0-7])$/.test(k))cur[k]=Math.max(cur[k]||0,Math.min(7,+n||0))});store.set('core-sets-'+d,cur)});
+    store.set('core-avoid',[...new Set(hurtList().concat((got.avoid||[]).filter(i=>X[i])))]);
+    const r=ratings();Object.entries(got.ratings||{}).forEach(([d,x])=>{if(okDate(d)&&x&&WORDS[x.r])r[d]={r:x.r,hurt:(x.hurt||[]).filter(i=>X[i])}});store.set('core-ratings',r);
+    if(got.settings)store.set('core-settings',got.settings);
+    switchTo(p.id);psay(L('Restored for ','Copia restaurada para ')+nm(p)+'.')}
+  catch(err){psay(L('That file is not a backup from this app.','Ese archivo no es una copia de seguridad de esta app.'))}e.target.value=''};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+// offline and install
+if('serviceWorker' in navigator)navigator.serviceWorker.register('upload-6a2315fc725b01a6.js').catch(()=>{});
+let ask=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('install').hidden=false});
+$('install').onclick=()=>{if(ask){ask.prompt();ask=null;$('install').hidden=true}};
+window.addEventListener('appinstalled',()=>$('install').hidden=true);
+// keep the screen on again after switching apps mid-workout
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&tick&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})});
+// Google Drive syncing (installable app only). Inlined by make_app.py inside the page's script.
+// Each person links their own Google account; records go to the app's hidden folder in that Drive and nowhere else.
+const SCOPE='https://www.googleapis.com/auth/drive.appdata',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files',FNAME='may-the-core.json';
+const IDFORM=/^\d+-[a-z0-9_]+\.apps\.googleusercontent\.com$/;
+const CFG=['start','level','mix','past','sore','minutes','days','goals','areas','height','rb','sb','rt'];
+const gcid=()=>raw.get('core-gcid')||'';
+const linkKey=id=>'core/'+id+'/gsync';
+const linkOf=id=>{const l=raw.get(linkKey(id));return l&&l.email?l:null};
+const gsay=t=>$('gstate').textContent=t;
+let gisState='idle',syncing=false,again=false,soonTimer=null,changed=false;
+let tokens={};try{tokens=JSON.parse(sessionStorage.getItem('core-gtok'))||{}}catch(e){}
+const saveTokens=()=>{try{sessionStorage.setItem('core-gtok',JSON.stringify(tokens))}catch(e){}};
+const token=id=>{const x=tokens[id];return x&&x.exp>Date.now()?x.t:null};
+const forget=id=>{delete tokens[id];saveTokens()};
+const hasGis=()=>!!(window.google&&window.google.accounts&&window.google.accounts.oauth2);
+function loadGis(){
+  if(hasGis()||gisState==='loading')return;
+  gisState='loading';const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+  s.onload=()=>{gisState='ready';drawSync()};s.onerror=()=>{gisState='idle';s.remove();gsay(L('Google sign-in did not load. Check your connection and try again.','No cargó el inicio de sesión de Google. Revisa tu conexión e inténtalo de nuevo.'))};
+  document.head.appendChild(s);
+}
+/* one flat list of everything that syncs, so two devices can be merged item by item */
+function flat(){
+  const o={};
+  (store.get('core-weights')||[]).forEach(x=>o['w:'+x.date]=x.kg);
+  done().forEach(d=>o['done:'+d]=1);
+  hurtList().forEach(i=>o['avoid:'+i]=1);
+  Object.entries(ratings()).forEach(([d,r])=>o['rate:'+d]=r);
+  PL.days.forEach(({date})=>{
+    Object.entries(sets(date)).forEach(([k,n])=>{if(n)o['set:'+date+':'+k]=n});
+    const h=store.get('core-hurt-'+date);if(h&&h.length)o['hurt:'+date]=h;
+  });
+  const c=store.get('core-settings');if(c)CFG.forEach(f=>{if(c[f]!==undefined)o['cfg:'+f]=c[f]});
+  if(person().name!=='Me')o.name=person().name;
+  return o;
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+/* base = what this device and Drive agreed on last time. No base = first time: Drive wins where both have a value */
+function merge(base,local,remote){
+  const out={};
+  new Set([...Object.keys(base||{}),...Object.keys(local),...Object.keys(remote)]).forEach(k=>{
+    const l=local[k],r=remote[k],b=base?base[k]:undefined,most=()=>Math.max(l||0,r||0);
+    const v=same(l,r)?l:!base?(k.startsWith('set:')?most():r!==undefined?r:l):same(l,b)?r:same(r,b)?l:k.startsWith('set:')?most():l;
+    if(v!==undefined)out[k]=v;
+    else if(k==='cfg:height'&&(l||r))out[k]=l||r; /* a height is changed, never removed */
+  });
+  return out;
+}
+function applyItems(items){
+  const w=[],dn=[],av=[],rt={},st={},hu={},cfg={},day=/^2027-\d\d-\d\d$/;
+  Object.entries(items).forEach(([k,v])=>{
+    const [t,a,b]=k.split(':');
+    if(t==='w'&&/^\d{4}-\d\d-\d\d$/.test(a)&&typeof v==='number')w.push({date:a,kg:v});
+    else if(t==='done'&&day.test(a))dn.push(a);
+    else if(t==='avoid'&&X[a])av.push(a);
+    else if(t==='rate'&&day.test(a)&&v&&WORDS[v.r])rt[a]={r:v.r,hurt:(Array.isArray(v.hurt)?v.hurt:[]).filter(i=>X[i])};
+    else if(t==='set'&&day.test(a)&&/^[wcd](\d|1[0-7])$/.test(b))(st[a]=st[a]||{})[b]=Math.max(0,Math.min(7,+v||0));
+    else if(t==='hurt'&&day.test(a)&&Array.isArray(v))hu[a]=v.filter(i=>X[i]);
+    else if(t==='cfg'&&CFG.includes(a))cfg[a]=v;
+  });
+  const put=(k,v)=>raw.set(key(k),v);
+  put('core-weights',w);put('core-done',dn);put('core-avoid',av);put('core-ratings',rt);
+  PL.days.forEach(({date})=>{
+    if(st[date]||Object.keys(sets(date)).length)put('core-sets-'+date,st[date]||{});
+    if(hu[date]||(store.get('core-hurt-'+date)||[]).length)put('core-hurt-'+date,hu[date]||[]);
+  });
+  if(Object.keys(cfg).length)put('core-settings',Object.assign({},store.get('core-settings')||{},cfg));
+  if(typeof items.name==='string'&&items.name.trim()&&items.name!==person().name){person().name=items.name.slice(0,30);raw.set('core-people',people)}
+}
+async function call(t,url,opt){
+  const r=await fetch(url,Object.assign({cache:'no-store'},opt,{headers:Object.assign({Authorization:'Bearer '+t},(opt||{}).headers)}));
+  if(!r.ok){const e=new Error('drive '+r.status);e.status=r.status;try{e.detail=JSON.stringify(await r.json())}catch(x){}throw e}
+  return r;
+}
+function problem(e,id){
+  if(e&&e.status===401){forget(id);return L('Signed out of Google. Tap Sync now.','Se cerró la sesión de Google. Toca Sincronizar ahora.')}
+  if(e&&e.status===403&&/accessNotConfigured|SERVICE_DISABLED|has not been used/.test(e.detail||''))return L('Turn on the Google Drive API in the same Google project as your sign-in ID, wait a minute, then tap Sync now.','Activa la API de Google Drive en el mismo proyecto de Google de tu ID de acceso, espera un minuto y toca Sincronizar ahora.');
+  if(e&&e.status)return L('Google Drive did not accept this (','Google Drive no lo aceptó (')+e.status+L('). Try again.','). Inténtalo de nuevo.');
+  return L('Could not reach Google Drive. Your records are safe on this device.','No se pudo conectar con Google Drive. Tus registros están seguros en este dispositivo.');
+}
+async function sync(){
+  const me=who,t=token(me),link=linkOf(me);
+  if(!link||$('lock').hidden===false)return;
+  if(!t){gsay(L('Tap Sync now to sign in to Google again.','Toca Sincronizar ahora para volver a iniciar sesión en Google.'));return}
+  if(syncing||tick){again=true;if(tick)soon();return}
+  syncing=true;again=false;gsay(L('Syncing...','Sincronizando...'));
+  try{
+    const found=await (await call(t,API+'files?spaces=appDataFolder&orderBy=createdTime&fields=files(id)&q='+encodeURIComponent("name='"+FNAME+"'"))).json();
+    const id=(found.files||[])[0]&&found.files[0].id;
+    let remote={};
+    if(id){const doc=await (await call(t,API+'files/'+id+'?alt=media')).json();
+      if(!doc||doc.app!=='core'||!doc.items||typeof doc.items!=='object')throw new Error('unreadable');remote=doc.items}
+    if(who!==me||tick){again=true;return}
+    /* read, merge and write back to the device in one go, so nothing tapped in between is lost */
+    const local=flat(),merged=merge(id?(linkOf(me)||{}).base:null,local,remote);
+    if(Object.keys(Object.assign({},local,merged)).some(k=>!same(local[k],merged[k]))){applyItems(merged);switchTo(me)}
+    const upload=!id||Object.keys(Object.assign({},remote,merged)).some(k=>!same(remote[k],merged[k]));
+    if(upload){
+      const body=JSON.stringify({app:'core',version:1,items:merged});
+      if(id)await call(t,UP+'/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
+      else{const edge='core'+rand()+rand();
+        await call(t,UP+'?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+edge},
+          body:'--'+edge+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:FNAME,parents:['appDataFolder']})+'\r\n--'+edge+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+edge+'--'})}
+    }
+    if(!linkOf(me))return;
+    raw.set(linkKey(me),{email:link.email,base:merged,at:Date.now()});changed=false;
+    if(who===me)drawSync();
+  }catch(e){if(who===me){drawSync();gsay(problem(e,me))}}
+  finally{syncing=false;if(again&&!tick)soon()}
+}
+function soon(){
+  if(!linkOf(who)||!token(who))return;
+  clearTimeout(soonTimer);soonTimer=setTimeout(sync,4000);
+}
+/* must run straight from a tap, or the browser blocks Google's window */
+function signIn(){
+  const me=who,link=linkOf(me);
+  if(!hasGis()){loadGis();gsay(L('Loading Google sign-in. Tap again in a moment.','Cargando el inicio de sesión de Google. Vuelve a tocar en un momento.'));return}
+  window.google.accounts.oauth2.initTokenClient({client_id:gcid(),scope:SCOPE,
+    callback:async r=>{
+      if(!r||r.error){gsay(L('Google sign-in did not finish.','No se completó el inicio de sesión de Google.'));return}
+      if(!window.google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE)){gsay(L('Sync needs the Google Drive box ticked. Tap again and allow it.','Para sincronizar hay que marcar la casilla de Google Drive. Vuelve a tocar y permítelo.'));return}
+      let email;
+      try{email=(await (await call(r.access_token,API+'about?fields=user(emailAddress)')).json()).user.emailAddress}catch(e){gsay(problem(e,me));return}
+      if(who!==me){return}
+      if(link&&link.email!==email){gsay(nm(person())+L(' syncs with ',' sincroniza con ')+link.email+L('. Choose that account.','. Elige esa cuenta.'));return}
+      const other=people.find(p=>p.id!==me&&(linkOf(p.id)||{}).email===email);
+      if(other){gsay(L('That Google account belongs to ','Esa cuenta de Google es de ')+nm(other)+L(' on this device. Use your own.',' en este dispositivo. Usa la tuya.'));return}
+      tokens[me]={t:r.access_token,exp:Date.now()+((+r.expires_in||3600)-60)*1000};saveTokens();
+      if(!link)raw.set(linkKey(me),{email,base:null,at:0});
+      drawSync();await sync();
+    },
+    error_callback:e=>gsay(e&&e.type==='popup_closed'?L('The sign-in window was closed.','Se cerró la ventana de inicio de sesión.'):L('The sign-in window did not open. Allow pop-ups for this site, then try again.','No se abrió la ventana de inicio de sesión. Permite las ventanas emergentes de este sitio e inténtalo de nuevo.'))
+  }).requestAccessToken(link?{prompt:'',login_hint:link.email}:{prompt:'select_account'});
+}
+function syncNow(){if(token(who))sync();else signIn()}
+/* step-by-step setup, in the page's language and with this copy's own address */
+function drawHelp(){
+  const box=$('ghelp');if(!box||!box.querySelectorAll)return;
+  const app=location.origin+location.pathname;
+  const a=(href,text)=>'<a href="'+href+'" target="_blank" rel="noopener" style="color:var(--calm)">'+text+'</a>';
+  const g='https://console.cloud.google.com/';
+  const list=x=>'<ol>'+x.map(i=>'<li>'+i+'</li>').join('')+'</ol>';
+  box.innerHTML='<h3>'+L('A. Someone already has a sign-in ID (or you set it up on another device)','A. Ya hay un ID de acceso (o lo configuraste en otro dispositivo)')+'</h3>'+
+  list([L('On the device that has it, open <b>Settings</b> and tap <b>Copy setup link</b>. Send that link to the other device and open it there. Or paste the same ID in the box above and tap <b>Save</b>.','En el dispositivo que ya lo tiene, abre <b>Ajustes</b> y toca <b>Copiar enlace de configuración</b>. Envía el enlace al otro dispositivo y ábrelo allí. O pega el mismo ID en la casilla de arriba y toca <b>Guardar</b>.'),
+    L('If that Google project is still in testing, its owner adds your Google address under '+a(g+'auth/audience','Audience')+' &gt; <b>Test users</b>.','Si ese proyecto de Google sigue en modo de prueba, su dueño agrega tu correo de Google en '+a(g+'auth/audience','Audience (Público)')+' &gt; <b>Test users (Usuarios de prueba)</b>.'),
+    L('Tap <b>Connect Google Drive</b>, choose <b>your own</b> Google account and allow it.','Toca <b>Conectar Google Drive</b>, elige <b>tu propia</b> cuenta de Google y permite el acceso.')])+
+  '<h3>'+L('B. From scratch: once, about 10 minutes, free','B. Desde cero: una sola vez, unos 10 minutos, gratis')+'</h3>'+
+  '<p class="small">'+L('A computer is easiest for the Google steps. Google changes its screens now and then, so a button may be worded a little differently.','Los pasos de Google son más fáciles en un computador. Google cambia sus pantallas de vez en cuando, así que un botón puede llamarse un poco distinto. Aquí aparecen en inglés, con la traducción entre paréntesis.')+'</p>'+
+  list([L('Open the '+a(g+'projectcreate','Google Cloud console')+' and sign in with your Google account. Name the project anything, for example <i>May the Core</i>, and click <b>Create</b>. Check that this project is selected at the top before each step.',
+        'Abre la '+a(g+'projectcreate','consola de Google Cloud')+' e inicia sesión con tu cuenta de Google. Ponle cualquier nombre al proyecto, por ejemplo <i>May the Core</i>, y haz clic en <b>Create</b> (Crear). Antes de cada paso, revisa que ese proyecto esté elegido arriba.'),
+    L('Open '+a(g+'apis/library/drive.googleapis.com','Google Drive API')+' and click <b>Enable</b>.','Abre '+a(g+'apis/library/drive.googleapis.com','Google Drive API')+' y haz clic en <b>Enable</b> (Habilitar).'),
+    L('Open '+a(g+'auth/overview','Google Auth Platform')+' and click <b>Get started</b>. Enter an app name and your email, choose the audience <b>External</b>, give a contact email, accept Google\'s policy and click <b>Create</b>.',
+        'Abre '+a(g+'auth/overview','Google Auth Platform')+' y haz clic en <b>Get started</b> (Comenzar). Escribe el nombre de la app y tu correo, elige el público <b>External</b> (Externo), da un correo de contacto, acepta la política de Google y haz clic en <b>Create</b> (Crear).'),
+    L('Open '+a(g+'auth/audience','Audience')+' and, under <b>Test users</b>, click <b>Add users</b>. Add each person\'s Google address, yours included. Google then asks each of them to allow access again about once a week.',
+        'Abre '+a(g+'auth/audience','Audience (Público)')+' y, en <b>Test users</b> (Usuarios de prueba), haz clic en <b>Add users</b> (Agregar usuarios). Agrega el correo de Google de cada persona, incluido el tuyo. Google les pedirá permitir el acceso otra vez más o menos cada semana.'),
+    L('Open '+a(g+'auth/clients','Clients')+' and click <b>Create client</b>. Type: <b>Web application</b>. Under <b>Authorized JavaScript origins</b>, add exactly <code>'+location.origin+'</code> and click <b>Create</b>.',
+        'Abre '+a(g+'auth/clients','Clients (Clientes)')+' y haz clic en <b>Create client</b> (Crear cliente). Tipo: <b>Web application</b> (Aplicación web). En <b>Authorized JavaScript origins</b> (Orígenes autorizados de JavaScript), agrega exactamente <code>'+location.origin+'</code> y haz clic en <b>Create</b> (Crear).'),
+    L('Copy the <b>Client ID</b> (it ends in <code>.apps.googleusercontent.com</code>). The app does not need the client secret.','Copia el <b>Client ID</b> (ID de cliente; termina en <code>.apps.googleusercontent.com</code>). La app no necesita el secreto del cliente.'),
+    L('Back here, paste it in the box above, tap <b>Save</b>, then <b>Connect Google Drive</b> and allow access.','Vuelve aquí, pégalo en la casilla de arriba, toca <b>Guardar</b>, luego <b>Conectar Google Drive</b> y permite el acceso.'),
+    L('For your other devices, follow part A.','Para tus otros dispositivos, sigue la parte A.')])+
+  '<p class="small">'+L('To skip the weekly re-allow, you can publish the app under Audience with <b>Publish app</b>. Google first asks, under Branding, for a home page and a privacy policy on a site you choose (this app is at <code>'+app+'</code>).',
+        'Para no tener que permitir el acceso cada semana, puedes publicar la app en Audience con <b>Publish app</b> (Publicar app). Antes, Google pide en Branding (Marca) una página de inicio y una política de privacidad (esta app está en <code>'+app+'</code>).')+'</p>';
+}
+function drawSync(){
+  drawHelp();
+  const id=gcid(),link=linkOf(who),at=link&&link.at;
+  $('sync-setup').hidden=!!id;
+  $('gconnect').hidden=!id||!!link;$('gnow').hidden=!link;$('goff').hidden=!link;$('gchange').hidden=!id;$('glink').hidden=!id;$('gquick').hidden=!link;
+  $('gquick').textContent=token(who)?L('Sync now','Sincronizar ahora'):L('Sign in to sync','Iniciar sesión para sincronizar');
+  if(syncing)return;
+  if(!id)gsay(L('Off. To turn it on, follow the steps below.','Desactivada. Para activarla, sigue los pasos de abajo.'));
+  else if(!link)gsay(L('Ready. Connect '+nm(person())+' to their own Google account.','Lista. Conecta a '+nm(person())+' con su propia cuenta de Google.'));
+  else gsay((at?L('Last synced ','Última sincronización: ')+new Date(at).toLocaleString(es?'es-CO':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):L('Not synced yet','Aún sin sincronizar'))+L(' with ',' con ')+link.email+'.');
+}
+$('gsave').onclick=()=>{const v=$('gcid').value.trim();
+  if(!IDFORM.test(v)){gsay(L('That does not look like a sign-in ID. It ends in .apps.googleusercontent.com.','Eso no parece un ID de acceso. Termina en .apps.googleusercontent.com.'));return}
+  $('gcid').value='';raw.set('core-gcid',v);loadGis();drawSync()};
+$('gchange').onclick=()=>{raw.set('core-gcid','');tokens={};saveTokens();drawSync()};
+$('gconnect').onclick=signIn;$('gnow').onclick=syncNow;$('gquick').onclick=()=>{if(token(who))sync();else{signIn()}};
+$('goff').onclick=()=>{raw.set(linkKey(who),null);forget(who);drawSync();gsay(L('Sync is off for '+nm(person())+' on this device. The copy in their Drive is kept.','Sincronización desactivada para '+nm(person())+' en este dispositivo. La copia en su Drive se conserva.'))};
+$('glink').onclick=()=>{const u=location.origin+location.pathname+'#gid='+gcid();
+  const shown=()=>gsay(u);try{navigator.clipboard.writeText(u).then(()=>gsay(L('Setup link copied. Open it on your other device.','Enlace de configuración copiado. Ábrelo en tu otro dispositivo.')),shown)}catch(e){shown()}};
+/* any change on this device is sent a few seconds later */
+const storeSet=store.set.bind(store);
+store.set=(k,v)=>{storeSet(k,v);if(k!=='core-sound'&&k!=='core-voice'&&k!=='core-lang'&&k!=='core-theme'&&linkOf(who)){changed=true;soon()}};
+const drawPeople_=drawPeople;drawPeople=()=>{drawPeople_();drawSync()};
+const drawSettings_=drawSettings;drawSettings=()=>{drawSettings_();drawSync()};
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'){drawSync();if(token(who))sync()}
+  else if(changed&&token(who)){clearTimeout(soonTimer);sync()}});
+setTimeout(()=>{
+  const m=/[#&]gid=([^&]+)/.exec(location.hash||'');
+  if(m){if(!gcid()&&IDFORM.test(m[1]))raw.set('core-gcid',m[1]);history.replaceState(null,'',location.pathname)}
+  if(gcid())loadGis();
+  drawSync();if(linkOf(who)&&token(who))sync();
+},0);
+// First-time setup walkthrough (installable app only). Inlined by make_app.py inside the page's script, after sync.js.
+// It collects a draft and saves only on the last step, so "Skip" changes nothing.
+const parseHeight=t=>{let v=parseFloat(String(t).replace(',','.'));if(v>=1&&v<=2.3)v*=100;v=Math.round(v);return v>=100&&v<=230?v:null};
+const parseKg=t=>{const v=parseFloat(String(t).replace(',','.'));return v>=30&&v<=350?v:null};
+/* brand new: nothing saved for this person on this device */
+const isFresh=()=>person().name==='Me'&&!person().pin&&!store.get('core-onboarded')&&!store.get('core-settings')&&!(store.get('core-weights')||[]).length&&!Object.keys(ratings()).length&&!linkOf(who)&&!PL.days.some(d=>Object.keys(sets(d.date)).length);
+let wiz=null;
+function openWizard(){
+  const st=settings();
+  wiz={step:0,name:person().name==='Me'?'':person().name,height:st.height?String(st.height):'',kg:'',level:st.level,
+    start:store.get('core-settings')&&store.get('core-settings').start?st.start:(today>=FIRST&&today<=LAST?today:FIRST),
+    sore:st.sore.slice(),minutes:st.minutes,days:st.days.slice(),goals:st.goals.slice(),areas:st.areas.slice(),error:''};
+  $('wiz').hidden=false;document.body.style.overflow='hidden';drawWizard();
+}
+function closeWizard(){wiz=null;$('wiz').hidden=true;document.body.style.overflow='';store.set('core-onboarded',true)}
+function finishWizard(){
+  const w=wiz;
+  if(w.name.trim()){person().name=w.name.trim().slice(0,30);raw.set('core-people',people)}
+  ['sore','minutes','days','goals','areas'].forEach(k=>setSetting(k,w[k]));
+  /* a plan already under way keeps its past days */
+  const st=settings();
+  if(done().length){if(w.start!==st.start)changePlan(w.start>today?w.start:clamp(today),w.level,true);else if(w.level!==st.level)changePlan(clamp(today),w.level,false)}
+  else{setSetting('level',w.level);setSetting('start',w.start);setSetting('past',[])}
+  const h=parseHeight(w.height);if(h)setSetting('height',h);
+  const kg=parseKg(w.kg);
+  if(kg){weights=weights.filter(e=>e.date!==today).concat({date:today,kg});store.set('core-weights',weights)}
+  closeWizard();sel=clamp(today<w.start?w.start:today);drawPeople();show('day');
+}
+function drawWizard(){
+  const box=$('wizbox'),w=wiz;box.textContent='';
+  const add=(t,txt,cls)=>{const e=el(t,txt,cls);box.appendChild(e);return e};
+  const button=(text,fn,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
+  const field=(label,key,attrs)=>{const l=el('label',null,'wfield'),i=el('input');l.appendChild(el('span',label));Object.entries(attrs).forEach(([a,v])=>i.setAttribute(a,v));i.id='w-'+key;i.value=w[key];i.oninput=()=>{w[key]=i.value};l.appendChild(i);box.appendChild(l)};
+  const pick=(label,key,options)=>{const l=el('label',null,'wfield'),s=el('select');l.appendChild(el('span',label));s.id='w-'+key;options.forEach(([v,t])=>{const o=el('option',t);o.value=v;s.appendChild(o)});s.value=String(w[key]);s.onchange=()=>{w[key]=key==='minutes'?+s.value:s.value};l.appendChild(s);box.appendChild(l)};
+  const checks=(title,key,entries,order)=>{add('h3',title);const f=add('fieldset',null,'days');f.setAttribute('aria-label',title);
+    entries.forEach(([v,t])=>{const l=el('label'),c=el('input');c.type='checkbox';c.value=v;c.checked=w[key].includes(v);
+      c.onchange=()=>{const next=c.checked?w[key].concat(v):w[key].filter(x=>x!==v);w[key]=order?order.filter(x=>next.includes(x)):next};
+      l.appendChild(c);l.appendChild(el('span',t));f.appendChild(l)})};
+  const STEPS=5;
+  if(w.step)add('p',L('Step ','Paso ')+w.step+L(' of ',' de ')+(STEPS-1),'small');
+  if(w.step===0){
+    add('h1','May the Core Be With You');
+    const langs=add('div',null,'lang');
+    [['en','English'],['es','Español']].forEach(([v,t])=>{const b=button(t,()=>{store.set('core-lang',v);applyLang();drawPeople();show(tab);drawWizard()});b.setAttribute('aria-pressed',String((es?'es':'en')===v));langs.appendChild(b)});
+    add('p',L('A short workout for every day of 2027, with no jumping and no equipment. Set up your own plan in about two minutes.','Un entrenamiento corto para cada día de 2027, sin saltos y sin equipo. Arma tu propio plan en unos dos minutos.'));
+    box.appendChild(button(L('Set up my plan','Crear mi plan'),()=>{w.step=1;drawWizard()},'primary'));
+    box.appendChild(button(L('I already use it on another device','Ya la uso en otro dispositivo'),()=>{closeWizard();show('set');$('g-sync').open=true;const s=$('gstate');if(s.scrollIntoView)s.scrollIntoView({block:'center'})}));
+    add('p',L('That opens Settings, where you can connect Google Drive or restore a backup.','Abre Ajustes, donde puedes conectar Google Drive o restaurar una copia.'),'small');
+  }else if(w.step===1){
+    add('h2',L('About you','Sobre ti'));
+    field(L('Your name (optional)','Tu nombre (opcional)'),'name',{type:'text',maxlength:'30',autocomplete:'off'});
+    field(L('Height in cm, to work out BMI (optional)','Estatura en cm, para calcular el IMC (opcional)'),'height',{type:'text',inputmode:'decimal',maxlength:'5',autocomplete:'off'});
+    field(L('Weight today in kg (optional)','Peso de hoy en kg (opcional)'),'kg',{type:'text',inputmode:'decimal',maxlength:'6',autocomplete:'off'});
+    add('p',L('These stay on this device, unless you turn on syncing to your own Google Drive.','Estos datos se quedan en este dispositivo, salvo que actives la sincronización con tu propio Google Drive.'),'small');
+  }else if(w.step===2){
+    add('h2',L('Where you start','Desde dónde empiezas'));
+    pick(L('Level','Nivel'),'level',[['beginner',L('Beginner: new or coming back','Principiante: empiezas o regresas')],['intermediate',L('Intermediate: already active','Intermedio: ya haces ejercicio')],['advanced',L('Advanced: train often','Avanzado: entrenas seguido')]]);
+    field(L('Start date','Fecha de inicio'),'start',{type:'date',min:FIRST,max:LAST});
+    checks(L('Sore joints, if any','Articulaciones delicadas, si tienes'),'sore',Object.keys(SORE).map(k=>[k,tr(SORE[k][0])]));
+    add('p',L('Moves that load a ticked joint are swapped for others. This is not medical advice.','Los ejercicios que cargan una articulación marcada se cambian por otros. Esto no es un consejo médico.'),'small');
+  }else if(w.step===3){
+    add('h2',L('Your time','Tu tiempo'));
+    pick(L('Minutes per day','Minutos por día'),'minutes',[10,15,20,30,45,60].map(m=>[String(m),m+L(' minutes',' minutos')+(m>30?L(' (advanced)',' (avanzado)'):'')]));
+    checks(L('Training days','Días de entrenamiento'),'days',WEEK.map(d=>[d,es?tr(d):d.slice(0,3)]),WEEK);
+  }else{
+    add('h2',L('Your goals','Tus objetivos'));
+    checks(L('Goals','Objetivos'),'goals',Object.keys(GOALS).map(k=>[k,tr(GOALS[k])]));
+    checks(L('Areas to work more (optional)','Zonas a reforzar (opcional)'),'areas',Object.keys(AREAS).map(k=>[k,tr(AREAS[k])]));
+    const s=add('div',null,'stop');s.textContent=L('Check with a doctor before you start. Stop at once for chest pain, dizziness or unusual breathlessness.','Consulta a un médico antes de empezar. Para de inmediato si sientes dolor en el pecho, mareo o falta de aire inusual.');
+    add('p',L('You can change all of this later in Settings, and add a PIN or syncing there.','Puedes cambiar todo esto después en Ajustes, y allí agregar un PIN o la sincronización.'),'small');
+  }
+  if(w.error){const e=add('p',w.error,'small');e.id='w-error';e.setAttribute('role','alert')}
+  if(w.step){
+    const row=add('div',null,'row wnav');
+    row.appendChild(button(L('Back','Atrás'),()=>{w.step--;w.error='';drawWizard()}));
+    row.appendChild(button(w.step<STEPS-1?L('Next','Siguiente'):L('Start training','Empezar a entrenar'),()=>{
+      w.error='';
+      if(w.step===1&&w.height.trim()&&!parseHeight(w.height))w.error=L('Enter your height in centimetres, between 100 and 230, or leave it empty.','Escribe tu estatura en centímetros, entre 100 y 230, o déjala vacía.');
+      else if(w.step===1&&w.kg.trim()&&!parseKg(w.kg))w.error=L('Enter a weight between 30 and 350 kg, or leave it empty.','Escribe un peso entre 30 y 350 kg, o déjalo vacío.');
+      else if(w.step===2&&!(w.start>=FIRST&&w.start<=LAST))w.error=L('Pick a start date in 2027.','Elige una fecha de inicio en 2027.');
+      else if(w.step===3&&!w.days.length)w.error=L('Keep at least one training day.','Deja al menos un día de entrenamiento.');
+      if(!w.error){if(w.step<STEPS-1)w.step++;else{finishWizard();return}}
+      drawWizard()},'primary'));
+  }
+  box.appendChild(button(L('Skip setup','Omitir configuración'),()=>{closeWizard()},'wskip'));
+  $('wiz').scrollTop=0;
+}
+$('rerun').onclick=openWizard;
+setTimeout(()=>{if(isFresh()&&$('lock').hidden!==false)openWizard()},0);
+if(hot&&hot.snapshot)hot.snapshot(()=>({sel,tab}));
+if(sel<firstDay())sel=firstDay();
+drawTheme();applyLang();drawPeople();show(tab);
+if(locked(person()))showLock(who);
+})();
+</script>
+</body>
+</html>
